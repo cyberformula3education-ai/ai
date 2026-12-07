@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberFormula · Рабочая тетрадь практикума: сайты и игры для урока с Gemini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#29a8e0;--g2:#4a55c9;--g3:#8b3fb3;--g4:#dc3a86;
+  --grad:linear-gradient(90deg,var(--g1),var(--g2) 45%,var(--g3) 75%,var(--g4));
+  --bg:#f4f6fc;--surface:#ffffff;--surface2:#eef1fa;--text:#141a33;--muted:#5b6380;--border:#e1e6f2;
+  --stage:#eef2fb;--p1:#29a8e0;--p2:#dc3a86;--ok:#14a37f;--no:#e0475b;
+  --shadow:0 10px 30px rgba(40,50,110,.08);
+  --hfont:"Montserrat","Segoe UI",Roboto,Arial,sans-serif;
+  --bfont:"Inter","Segoe UI",Roboto,Arial,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#0a0e20;--surface:#131a35;--surface2:#1a2246;--text:#eef1ff;--muted:#9aa4cc;--border:#27305c;
+  --stage:#0f1530;--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--bfont);font-size:17px;line-height:1.55;transition:background .3s,color .3s}
+html[data-lang=ru] .kz{display:none!important}
+html[data-lang=kz] .ru{display:none!important}
+a{color:var(--g2)}
+[data-theme=dark] a{color:#7fc8f0}
+h1,h2,h3,h4{font-family:var(--hfont);line-height:1.2;margin:0 0 .5em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top-row{display:flex;align-items:center;gap:14px;padding:10px 0}
+.logo{height:38px;display:block}
+.logo-chip{padding:4px 10px;border-radius:12px;transition:background .3s}
+[data-theme=dark] .logo-chip{background:rgba(255,255,255,.93)}
+.top-title{font-family:var(--hfont);font-weight:700;font-size:14px;color:var(--muted);flex:1;min-width:0}
+.ctrls{display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:700 14px var(--hfont);padding:7px 13px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--grad);color:#fff}
+.iconbtn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.nav a:hover{border-color:var(--g2)}
+.prog{height:4px;background:var(--surface2)}
+.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;margin:26px 0;padding:46px 40px;background:var(--grad);color:#fff}
+.hero:before{content:"";position:absolute;inset:0;opacity:.18;background-image:
+  linear-gradient(90deg,transparent 49%,#fff 49% 51%,transparent 51%),
+  radial-gradient(circle,#fff 2.5px,transparent 3px);
+  background-size:120px 60px,60px 60px;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;max-width:820px}
+.hero p{font-size:19px;max-width:760px;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats>span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:600}
+.take{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;max-width:900px}
+.take div{background:rgba(10,14,40,.25);border-radius:16px;padding:12px 14px;font-weight:600}
+
+/* sections */
+section.sec{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px;margin:22px 0;box-shadow:var(--shadow)}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.num{flex:none;width:48px;height:48px;border-radius:14px;background:var(--grad);color:#fff;font:800 20px var(--hfont);display:grid;place-items:center}
+.sec-h h2{margin:0;font-size:clamp(22px,2.6vw,30px)}
+.lead{color:var(--muted);font-size:18px;margin:4px 0 20px}
+h3{font-size:21px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:18px}
+.note{border-left:4px solid var(--g4);background:color-mix(in srgb,var(--g4) 8%,var(--surface));padding:12px 16px;border-radius:10px;margin:14px 0}
+.tip{border-left:4px solid var(--g1);background:color-mix(in srgb,var(--g1) 9%,var(--surface));padding:12px 16px;border-radius:10px;margin:14px 0}
+
+/* plan */
+.plan{display:grid;gap:10px}
+.plan div{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:var(--surface2);border-radius:14px;padding:12px 16px;border:1px solid var(--border)}
+.plan b{font-family:var(--hfont);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--surface2);border-radius:14px;border:1px solid var(--border)}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:11px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font:800 15px var(--hfont);display:grid;place-items:center}
+kbd{background:var(--surface);border:1px solid var(--border);border-bottom-width:3px;border-radius:7px;padding:1px 7px;font:600 14px var(--bfont)}
+
+/* constructor */
+.cons{display:grid;grid-template-columns:1.3fr .6fr 1.3fr 1.3fr;gap:12px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:var(--muted)}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;font:500 16px var(--bfont);color:var(--text);background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g2)}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 15px var(--hfont);padding:11px 18px;border-radius:12px;background:var(--grad);color:#fff;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn:active{transform:scale(.97)}
+.btn.done{background:var(--ok)}
+
+/* prompt card */
+.plist{display:grid;gap:14px;margin:14px 0}
+.pcard{border:1.5px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden}
+.phead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.phead h4{margin:0;font-size:16px}
+.ptag{font:700 11px var(--hfont);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--grad);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.ptext{margin:0;padding:14px 16px;white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;color:var(--text)}
+.ptext mark{background:color-mix(in srgb,var(--g1) 22%,transparent);color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
+.ptext .tailv{color:var(--muted)}
+.pact{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rcard{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.rcard p{margin:0;flex:1;font-size:15px}
+
+/* formula */
+.formula{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:12px 0}
+.formula div{border-radius:14px;padding:12px 10px;color:#fff;font-size:13.5px;min-height:120px}
+.formula b{display:block;font:800 15px var(--hfont);margin-bottom:4px}
+.formula div:nth-child(1){background:#29a8e0}.formula div:nth-child(2){background:#3a7fd6}.formula div:nth-child(3){background:#4a55c9}.formula div:nth-child(4){background:#6a4abf}.formula div:nth-child(5){background:#8b3fb3}.formula div:nth-child(6){background:#b33d9d}.formula div:nth-child(7){background:#dc3a86}
+.bad{border:2px dashed var(--no);border-radius:14px;padding:14px}
+.goodx{border:2px solid var(--ok);border-radius:14px;padding:14px}
+
+/* task */
+.task{border:2px dashed color-mix(in srgb,var(--g3) 50%,transparent);border-radius:18px;padding:16px 18px;margin:18px 0;background:color-mix(in srgb,var(--g3) 5%,var(--surface))}
+.task h4{margin:0 0 6px}
+.chk{display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--g3)}
+
+/* games tabs */
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.gtabs button{border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font:700 14px var(--hfont);padding:10px 14px;border-radius:14px;cursor:pointer}
+.gtabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.gpanel{display:none}
+.gpanel.on{display:block}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.how .card p{margin:.2em 0}
+.stagewrap{position:relative}
+.stage{position:relative;background:var(--stage);border:1px solid var(--border);border-radius:22px;min-height:440px;padding:18px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage:fullscreen{border-radius:0;padding:3vh 3vw;font-size:1.5em;display:flex;flex-direction:column;justify-content:center}
+.fsbtn{position:absolute;right:12px;top:12px;z-index:5}
+.stage:fullscreen .fsbtn{right:20px;top:20px}
+.editor{margin-top:10px}
+.editor summary{cursor:pointer;font-weight:700;color:var(--muted)}
+.editor .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hidden{display:none!important}
+.winner{text-align:center;padding:40px 10px}
+.winner .big{font:800 clamp(34px,5vw,64px) var(--hfont);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.toolrow{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+
+/* duel */
+.duel-top{display:grid;grid-template-columns:90px 1fr 90px;gap:12px;align-items:center;margin:6px 50px 14px 0}
+.sc{font:800 44px var(--hfont);text-align:center;border-radius:18px;color:#fff;padding:6px 0}
+.sc.p1{background:var(--p1)}.sc.p2{background:var(--p2)}
+.dq{text-align:center;font:700 clamp(20px,2.4vw,30px) var(--hfont)}
+.dq small{display:block;font:600 13px var(--bfont);color:var(--muted)}
+.duel-halves{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.half{border-radius:20px;padding:14px;transition:.2s;border:3px solid transparent}
+.half.h0{background:color-mix(in srgb,var(--p1) 14%,var(--surface))}
+.half.h1{background:color-mix(in srgb,var(--p2) 14%,var(--surface))}
+.half.win{border-color:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}
+.half.locked{opacity:.45;filter:grayscale(.7)}
+.who{font:800 16px var(--hfont);margin-bottom:8px;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:74px;border-radius:16px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:700 clamp(16px,1.8vw,22px) var(--bfont);cursor:pointer;padding:8px}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--no);color:#fff;border-color:var(--no);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* tug */
+.tug-field{position:relative;height:120px;margin:10px 40px 16px 0}
+.rope{position:absolute;left:4%;right:4%;top:58px;height:12px;border-radius:6px;background:repeating-linear-gradient(60deg,#c99a5b 0 10px,#a87b3f 10px 20px)}
+.knot{position:absolute;top:-38px;transform:translateX(-50%);font-size:46px;transition:left .45s cubic-bezier(.3,1.6,.5,1)}
+.tug-line{position:absolute;top:20px;bottom:0;width:4px;border-radius:2px}
+.tug-line.l{left:10%;background:var(--p1)}.tug-line.r{left:90%;background:var(--p2)}
+.team{position:absolute;top:0;font:800 16px var(--hfont)}
+.team.t1{left:0;color:var(--p1)}.team.t2{right:0;color:var(--p2)}
+.tug-sides{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tside{border-radius:20px;padding:14px;text-align:center}
+.tside.s0{background:color-mix(in srgb,var(--p1) 14%,var(--surface))}
+.tside.s1{background:color-mix(in srgb,var(--p2) 14%,var(--surface))}
+.tq{font:800 clamp(26px,3vw,40px) var(--hfont)}
+.tinp{font:800 32px var(--hfont);background:var(--surface);border-radius:12px;margin:8px auto;max-width:200px;min-height:50px;border:2px solid var(--border)}
+.tinp.no{border-color:var(--no);animation:shake .4s}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}
+.pad button{height:56px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:800 22px var(--hfont);cursor:pointer}
+.pad button:last-child{background:var(--grad);color:#fff;border:0}
+
+/* jeopardy */
+.jboard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-right:50px}
+.jcol{display:grid;gap:10px}
+.jcat{font:800 17px var(--hfont);text-align:center;padding:12px 6px;border-radius:14px;background:var(--grad);color:#fff}
+.jcell{height:78px;border-radius:14px;border:0;background:#24307a;color:#ffd166;font:800 32px var(--hfont);cursor:pointer}
+.jcell.used{opacity:.15;pointer-events:none}
+.jscore{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.jteam{padding:10px 18px;border-radius:14px;color:#fff;font:700 18px var(--hfont)}
+.jteam.t0{background:var(--p1)}.jteam.t1{background:var(--p2)}
+.jq{position:absolute;inset:0;background:#1b2570;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;z-index:4}
+.jq .q{font:800 clamp(24px,3.4vw,46px) var(--hfont)}
+.jq .a{font:800 clamp(22px,3vw,40px) var(--hfont);color:#ffd166}
+
+/* wheel */
+.wheel{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.wbox{position:relative;width:min(400px,80vw);aspect-ratio:1}
+.wbox canvas{width:100%;height:100%;cursor:pointer}
+.wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--text);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.stage:fullscreen .wbox{width:min(70vh,60vw)}
+.wres{font:800 clamp(40px,6vw,90px) var(--hfont);text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:1.2em}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-right:50px}
+.mcard{height:96px;perspective:800px;cursor:pointer}
+.mcard .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.open .in,.mcard.ok .in{transform:rotateY(180deg)}
+.mcard .fa,.mcard .ba{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;font:800 clamp(16px,2vw,24px) var(--hfont);text-align:center;padding:6px}
+.mcard .fa{background:var(--grad);color:#fff;font-size:34px}
+.mcard .ba{background:var(--surface);border:2px solid var(--border);transform:rotateY(180deg)}
+.mcard.ok .ba{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface))}
+.mbar{display:flex;gap:12px;justify-content:center;margin-bottom:12px;margin-right:50px}
+.mbar div{padding:8px 16px;border-radius:12px;font:700 17px var(--hfont);color:#fff;opacity:.55}
+.mbar div.on{opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--g2) 30%,transparent)}
+
+/* sort */
+.sitems{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px;margin:6px 50px 18px 0}
+.scard{touch-action:none;padding:14px 18px;border-radius:14px;background:var(--surface);border:2px solid var(--border);font:700 20px var(--bfont);cursor:grab;box-shadow:var(--shadow)}
+.scard.drag{z-index:20;position:relative;cursor:grabbing;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.scard.placed{border-color:var(--ok);cursor:default;font-size:16px;padding:8px 12px}
+.scard.shake{animation:shake .4s;border-color:var(--no)}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.basket{min-height:170px;border-radius:20px;border:3px dashed var(--border);padding:12px}
+.basket h5{margin:0 0 10px;font:800 20px var(--hfont);text-align:center}
+.bitems{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+/* tf */
+.tf{text-align:center}
+.tfbar{display:flex;justify-content:space-between;font:800 20px var(--hfont);margin-right:50px}
+.tfs{font:800 clamp(24px,3.2vw,42px) var(--hfont);min-height:150px;display:grid;place-items:center;padding:10px}
+.tfbtns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tfbtns button{height:110px;border:0;border-radius:22px;color:#fff;font:800 30px var(--hfont);cursor:pointer}
+.tfbtns .t{background:var(--ok)}.tfbtns .f{background:var(--no)}
+.tfexp{min-height:30px;margin-top:10px;font-weight:600;color:var(--muted)}
+
+/* score */
+.board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-right:50px}
+.tm{border-radius:20px;padding:16px;text-align:center;color:#fff}
+.tm.a{background:var(--p1)}.tm.b{background:var(--p2)}
+.tm .nm{font:800 20px var(--hfont);outline:none}
+.tm .pts{font:800 72px var(--hfont)}
+.tm button{width:64px;height:56px;border-radius:14px;border:0;background:rgba(255,255,255,.25);color:#fff;font:800 26px var(--hfont);cursor:pointer;margin:0 4px}
+.clock{border-radius:20px;padding:16px;text-align:center;background:var(--surface);border:1px solid var(--border)}
+.clock .t{font:800 64px var(--hfont)}
+.clock .t.end{color:var(--no);animation:shake .4s 3}
+.clock .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.rnd{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.rnd .n{font:800 56px var(--hfont);min-width:90px;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rnd input{width:90px}
+
+/* explainer & worksheet demo */
+.demo-label{display:inline-block;font:700 12px var(--hfont);text-transform:uppercase;letter-spacing:.06em;color:var(--g3);margin-bottom:8px}
+.ex{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;min-height:200px}
+.ex .ico{font-size:100px;text-align:center;animation:pop .5s}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.dots{display:flex;gap:6px;margin:12px 0}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--border)}
+.dots i.on{background:var(--grad)}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice button{border:2px solid var(--border);background:var(--surface);color:var(--text);padding:10px 16px;border-radius:12px;font:600 16px var(--bfont);cursor:pointer}
+.choice button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.choice button.no{background:var(--no);color:#fff;border-color:var(--no)}
+.wsq{padding:12px 0;border-bottom:1px dashed var(--border)}
+.wsq input.gap{display:inline-block;width:150px;padding:6px 10px;margin:0 4px}
+.wsq input.okk{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.wsq input.nok{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--surface))}
+
+/* subjects */
+.subj{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.subj button{text-align:left;cursor:pointer;background:var(--surface2);border:1.5px solid var(--border);border-radius:16px;padding:14px;color:var(--text);font:15px var(--bfont)}
+.subj button:hover{border-color:var(--g2)}
+.subj b{display:block;font:800 17px var(--hfont);margin-bottom:4px}
+
+/* bank */
+.bankbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bankbar input{max-width:320px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips button{border:1.5px solid var(--border);background:var(--surface2);color:var(--text);padding:7px 12px;border-radius:999px;font:700 13px var(--hfont);cursor:pointer}
+.fchips button.on{background:var(--grad);color:#fff;border-color:transparent}
+
+footer{text-align:center;color:var(--muted);padding:30px 0 50px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:99;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  .cons,.grid2,.grid3,.take,.how,.subj,.rgrid{grid-template-columns:1fr}
+  .formula{grid-template-columns:repeat(2,1fr)}
+  .top-title{display:none}
+  section.sec{padding:22px 18px}
+  .hero{padding:32px 22px}
+  .board{grid-template-columns:1fr}
+  .wheel{grid-template-columns:1fr;justify-items:center}
+  .mem{grid-template-columns:repeat(3,1fr)}
+  .ex{grid-template-columns:1fr}
+  .plan div{grid-template-columns:1fr}
+}
+@media print{.top,.gtabs,.stage,.pact,.fsbtn{display:none!important} section.sec{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="logo-chip"><img class="logo" src="data:image/png;base64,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" alt="CyberFormula"></div>
+      <div class="top-title"><span class="ru">Рабочая тетрадь · Сайты и игры для урока с Gemini</span><span class="kz">Жұмыс дәптері · Gemini көмегімен сабаққа арналған сайттар мен ойындар</span></div>
+      <div class="ctrls">
+        <div class="seg" id="langSeg"><button data-l="kz">KZ</button><button data-l="ru">RU</button></div>
+        <button class="iconbtn" id="themeBtn" title="Day / Night">🌙</button>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#plan">⏱ <span class="ru">План</span><span class="kz">Жоспар</span></a>
+      <a href="#cons">🧩 <span class="ru">Мои данные</span><span class="kz">Менің деректерім</span></a>
+      <a href="#s1">🚀 <span class="ru">Старт</span><span class="kz">Бастау</span></a>
+      <a href="#s2">🧠 <span class="ru">Формула промпта</span><span class="kz">Промпт формуласы</span></a>
+      <a href="#s3">📘 <span class="ru">Новая тема</span><span class="kz">Жаңа тақырып</span></a>
+      <a href="#s4">📝 <span class="ru">Рабочий лист</span><span class="kz">Жұмыс парағы</span></a>
+      <a href="#s5">🎮 <span class="ru">Игры для доски</span><span class="kz">Тақтаға ойындар</span></a>
+      <a href="#s6">🛠 <span class="ru">Доработка</span><span class="kz">Жетілдіру</span></a>
+      <a href="#s7">🌐 <span class="ru">Публикация</span><span class="kz">Жариялау</span></a>
+      <a href="#s8">📚 <span class="ru">Идеи по предметам</span><span class="kz">Пәндер бойынша идеялар</span></a>
+      <a href="#s9">🗂 <span class="ru">Банк промптов</span><span class="kz">Промпттар банкі</span></a>
+      <a href="#s10">✅ <span class="ru">Итог</span><span class="kz">Қорытынды</span></a>
+    </nav>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <h1><span class="ru">Сайты и игры для урока — за 10 минут с Gemini</span><span class="kz">Сабаққа арналған сайттар мен ойындар — Gemini көмегімен 10 минутта</span></h1>
+  <p><span class="ru">Рабочая тетрадь практикума: создаём интерактивные HTML-страницы в Gemini Canvas, публикуем их по ссылке и проводим игры на интерактивной доске. Каждый промпт готов — просто скопируйте.</span><span class="kz">Практикумның жұмыс дәптері: Gemini Canvas-та интерактивті HTML-беттер жасаймыз, оларды сілтеме арқылы жариялаймыз және интерактивті тақтада ойындар өткіземіз. Әр промпт дайын — тек көшіріп алыңыз.</span></p>
+  <div class="stats">
+    <span>⏱ <span class="ru">40 минут</span><span class="kz">40 минут</span></span>
+    <span>💬 <span class="ru">30+ готовых промптов</span><span class="kz">30+ дайын промпт</span></span>
+    <span>🎮 <span class="ru">8 живых демо-игр</span><span class="kz">8 тірі демо-ойын</span></span>
+    <span>🌐 KZ / RU</span>
+  </div>
+  <div class="take">
+    <div>📘 <span class="ru">Ваша страница с объяснением новой темы</span><span class="kz">Жаңа тақырыпты түсіндіретін өз бетіңіз</span></div>
+    <div>🎮 <span class="ru">Ваша игра для интерактивной доски</span><span class="kz">Интерактивті тақтаға арналған өз ойыныңыз</span></div>
+    <div>🔗 <span class="ru">Ссылки, которые можно отправить классу</span><span class="kz">Сыныпқа жіберуге болатын сілтемелер</span></div>
+  </div>
+</div>
+
+<!-- PLAN -->
+<section class="sec" id="plan">
+  <div class="sec-h"><div class="num">⏱</div><h2><span class="ru">План практикума — 40 минут</span><span class="kz">Практикум жоспары — 40 минут</span></h2></div>
+  <p class="lead"><span class="ru">Темп высокий: показываем, сразу делаем, сразу публикуем.</span><span class="kz">Қарқын жоғары: көрсетеміз, бірден жасаймыз, бірден жариялаймыз.</span></p>
+  <div class="plan">
+    <div><b>00–03</b><span><span class="ru">Вход в Gemini со своего аккаунта, цель практикума</span><span class="kz">Өз аккаунтыңызбен Gemini-ге кіру, практикум мақсаты</span></span></div>
+    <div><b>03–08</b><span><span class="ru">Демо возможностей: «Дуэль у доски» и «Перетягивание каната» — двое учителей выходят к доске</span><span class="kz">Мүмкіндіктер демосы: «Тақтадағы жекпе-жек» және «Арқан тартыс» — екі мұғалім тақтаға шығады</span></span></div>
+    <div><b>08–12</b><span><span class="ru">Формула промпта и первый сайт за 2 минуты</span><span class="kz">Промпт формуласы және 2 минутта алғашқы сайт</span></span></div>
+    <div><b>12–20</b><span><span class="ru">Практика 1: интерактивное объяснение новой темы по своему предмету</span><span class="kz">1-практика: өз пәніңіз бойынша жаңа тақырыптың интерактивті түсіндірмесі</span></span></div>
+    <div><b>20–30</b><span><span class="ru">Практика 2: своя игра для интерактивной доски</span><span class="kz">2-практика: интерактивті тақтаға арналған өз ойыныңыз</span></span></div>
+    <div><b>30–35</b><span><span class="ru">Доработка промптами и публикация по ссылке</span><span class="kz">Промпттармен жетілдіру және сілтеме арқылы жариялау</span></span></div>
+    <div><b>35–40</b><span><span class="ru">Галерея: 2–3 учителя показывают свои работы на доске</span><span class="kz">Галерея: 2–3 мұғалім өз жұмыстарын тақтада көрсетеді</span></span></div>
+  </div>
+</section>
+
+<!-- CONSTRUCTOR -->
+<section class="sec" id="cons">
+  <div class="sec-h"><div class="num">🧩</div><h2><span class="ru">Мои данные для промптов</span><span class="kz">Промпттарға арналған менің деректерім</span></h2></div>
+  <p class="lead"><span class="ru">Заполните один раз — все промпты в тетради автоматически подставят ваш предмет, класс и тему (они подсвечены).</span><span class="kz">Бір рет толтырыңыз — дәптердегі барлық промпттар сіздің пәніңізді, сыныбыңызды және тақырыбыңызды автоматты түрде қояды (олар белгіленген).</span></p>
+  <div class="cons">
+    <label class="f"><span class="ru">Предмет</span><span class="kz">Пән</span><input type="text" id="vSubject" list="subjList" autocomplete="off"></label>
+    <label class="f"><span class="ru">Класс</span><span class="kz">Сынып</span><select id="vGrade"></select></label>
+    <label class="f"><span class="ru">Тема урока</span><span class="kz">Сабақ тақырыбы</span><input type="text" id="vTopic" autocomplete="off"></label>
+    <label class="f"><span class="ru">Язык страницы для учеников</span><span class="kz">Оқушыларға арналған бет тілі</span><select id="vPlang"></select></label>
+  </div>
+  <datalist id="subjList"></datalist>
+  <div class="tip"><span class="ru">💡 Промпт будет на языке тетради (переключатель KZ/RU вверху), а язык самой страницы для учеников выбираете здесь.</span><span class="kz">💡 Промпт дәптер тілінде болады (жоғарыдағы KZ/RU ауыстырғышы), ал оқушыларға арналған беттің тілін осы жерде таңдайсыз.</span></div>
+</section>
+
+<!-- S1 -->
+<section class="sec" id="s1">
+  <div class="sec-h"><div class="num">1</div><h2><span class="ru">Старт: первый сайт в Gemini Canvas</span><span class="kz">Бастау: Gemini Canvas-тағы алғашқы сайт</span></h2></div>
+  <p class="lead"><span class="ru">Canvas — это режим Gemini, в котором ИИ пишет код и сразу показывает готовую страницу справа от чата.</span><span class="kz">Canvas — Gemini-дің ЖИ код жазып, дайын бетті чаттың оң жағында бірден көрсететін режимі.</span></p>
+  <div class="grid2">
+    <ol class="steps">
+      <li><span class="ru">Откройте <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a> и войдите в <b>свой личный</b> Google-аккаунт.</span><span class="kz"><a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a> сайтын ашып, <b>жеке</b> Google аккаунтыңызбен кіріңіз.</span></li>
+      <li><span class="ru">Под строкой ввода нажмите <kbd>Инструменты</kbd> / <kbd>Tools</kbd> и выберите <kbd>Canvas</kbd>.</span><span class="kz">Енгізу жолының астындағы <kbd>Құралдар</kbd> / <kbd>Tools</kbd> батырмасын басып, <kbd>Canvas</kbd> таңдаңыз.</span></li>
+      <li><span class="ru">Скопируйте промпт справа кнопкой <kbd>📋</kbd>, вставьте в Gemini и нажмите <kbd>Enter</kbd>.</span><span class="kz">Оң жақтағы промптты <kbd>📋</kbd> батырмасымен көшіріп, Gemini-ге қойып, <kbd>Enter</kbd> басыңыз.</span></li>
+      <li><span class="ru">Справа откроется Canvas: вкладка <kbd>Предпросмотр</kbd> — сама страница, <kbd>Код</kbd> — HTML.</span><span class="kz">Оң жақта Canvas ашылады: <kbd>Алдын ала қарау</kbd> қойындысы — беттің өзі, <kbd>Код</kbd> — HTML.</span></li>
+      <li><span class="ru">Дорабатывайте обычными словами в чате: «сделай крупнее», «добавь звук».</span><span class="kz">Чатта қарапайым сөздермен жетілдіріңіз: «ірірек жаса», «дыбыс қос».</span></li>
+    </ol>
+    <div>
+      <div class="plist" data-ids="p_first"></div>
+    </div>
+  </div>
+  <div class="note"><span class="ru">⚠️ Названия кнопок в Gemini иногда меняются. Если не видите <b>Canvas</b> — просто начните промпт словами «Создай в Canvas…».</span><span class="kz">⚠️ Gemini-дегі батырма атаулары кейде өзгереді. <b>Canvas</b> көрінбесе — промптты «Canvas-та жаса…» деген сөздермен бастаңыз.</span></div>
+  <div class="task">
+    <h4>✍ <span class="ru">Задание 1 · 3 минуты</span><span class="kz">1-тапсырма · 3 минут</span></h4>
+    <label class="chk"><input type="checkbox" data-k="t1a"><span class="ru">Я вошёл(ла) в Gemini и включил(а) Canvas</span><span class="kz">Мен Gemini-ге кіріп, Canvas-ты қостым</span></label>
+    <label class="chk"><input type="checkbox" data-k="t1b"><span class="ru">Я получил(а) первую страницу и открыл(а) вкладку «Код»</span><span class="kz">Мен алғашқы бетті алып, «Код» қойындысын аштым</span></label>
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="sec" id="s2">
+  <div class="sec-h"><div class="num">2</div><h2><span class="ru">Формула хорошего промпта</span><span class="kz">Жақсы промпттың формуласы</span></h2></div>
+  <p class="lead"><span class="ru">Чем точнее описание, тем меньше доработок. Семь блоков — и Gemini понимает вас с первого раза.</span><span class="kz">Сипаттама неғұрлым нақты болса, соғұрлым аз жетілдіру керек. Жеті блок — және Gemini сізді бірден түсінеді.</span></p>
+  <div class="formula">
+    <div><b><span class="ru">1. Роль</span><span class="kz">1. Рөл</span></b><span class="ru">«Ты — учитель химии и веб-дизайнер»</span><span class="kz">«Сен — химия мұғалімі және веб-дизайнерсің»</span></div>
+    <div><b><span class="ru">2. Задача</span><span class="kz">2. Міндет</span></b><span class="ru">Что создать: игру, конспект, лист</span><span class="kz">Не жасау керек: ойын, конспект, парақ</span></div>
+    <div><b><span class="ru">3. Ученики</span><span class="kz">3. Оқушылар</span></b><span class="ru">Класс, уровень, сколько игроков</span><span class="kz">Сынып, деңгей, ойыншылар саны</span></div>
+    <div><b><span class="ru">4. Содержание</span><span class="kz">4. Мазмұн</span></b><span class="ru">Тема, количество вопросов, факты</span><span class="kz">Тақырып, сұрақтар саны, деректер</span></div>
+    <div><b><span class="ru">5. Интерактив</span><span class="kz">5. Интерактив</span></b><span class="ru">Что нажимают, что происходит</span><span class="kz">Не басады, не болады</span></div>
+    <div><b><span class="ru">6. Язык</span><span class="kz">6. Тіл</span></b><span class="ru">KZ, RU или оба с переключателем</span><span class="kz">KZ, RU немесе ауыстырғышпен екеуі де</span></div>
+    <div><b><span class="ru">7. Техтребования</span><span class="kz">7. Техталаптар</span></b><span class="ru">Один HTML, доска 16:9, крупно</span><span class="kz">Бір HTML, 16:9 тақта, ірі</span></div>
+  </div>
+  <div class="grid2">
+    <div class="bad"><b>❌ <span class="ru">Так не надо</span><span class="kz">Былай емес</span></b><p><span class="ru">«Сделай игру по биологии»</span><span class="kz">«Биологиядан ойын жаса»</span></p><p style="color:var(--muted);font-size:15px"><span class="ru">Gemini не знает класс, тему, формат, язык и то, что игра пойдёт на доске.</span><span class="kz">Gemini сыныпты, тақырыпты, форматты, тілді және ойынның тақтада болатынын білмейді.</span></p></div>
+    <div class="goodx"><b>✅ <span class="ru">Так хорошо</span><span class="kz">Былай жақсы</span></b><p><span class="ru">«Ты — учитель биологии. Создай игру-дуэль для двух учеников у интерактивной доски по теме „Фотосинтез“, 7 класс: экран пополам, 10 вопросов, кто первым ответит верно — получает очко. На казахском и русском с переключателем. Один HTML-файл, крупные кнопки».</span><span class="kz">«Сен — биология мұғалімісің. 7-сыныпқа „Фотосинтез“ тақырыбы бойынша интерактивті тақтада екі оқушыға арналған жекпе-жек ойынын жаса: экран екіге бөлінген, 10 сұрақ, бірінші дұрыс жауап берген ұпай алады. Ауыстырғышпен қазақша және орысша. Бір HTML-файл, ірі батырмалар».</span></p></div>
+  </div>
+  <div class="tip"><span class="ru">💡 Хвост «Технические требования…» в каждом промпте ниже уже добавлен за вас — он делает страницу удобной для интерактивной доски.</span><span class="kz">💡 Төмендегі әр промптқа «Техникалық талаптар…» бөлігі сіз үшін қосылған — ол бетті интерактивті тақтаға ыңғайлы етеді.</span></div>
+</section>
+
+<!-- S3 -->
+<section class="sec" id="s3">
+  <div class="sec-h"><div class="num">3</div><h2><span class="ru">Прохождение новой темы</span><span class="kz">Жаңа тақырыпты өту</span></h2></div>
+  <p class="lead"><span class="ru">Вместо слайдов — страница, которую ученики «проходят» сами: раскрывают блоки, двигают ползунки, проверяют себя.</span><span class="kz">Слайдтардың орнына — оқушылар өздері «өтетін» бет: блоктарды ашады, жүгірткілерді жылжытады, өздерін тексереді.</span></p>
+  <span class="demo-label"><span class="ru">Пример результата · так выглядит пошаговое объяснение</span><span class="kz">Нәтиже мысалы · қадамдық түсіндірме осылай көрінеді</span></span>
+  <div class="card" id="explainDemo"></div>
+  <h3><span class="ru">Промпты для объяснения новой темы</span><span class="kz">Жаңа тақырыпты түсіндіруге арналған промпттар</span></h3>
+  <div class="plist" data-ids="p_explain,p_story,p_sim,p_timeline,p_gloss"></div>
+  <div class="task">
+    <h4>✍ <span class="ru">Практика 1 · 8 минут</span><span class="kz">1-практика · 8 минут</span></h4>
+    <p style="margin:.2em 0 .6em"><span class="ru">Выберите один промпт, создайте объяснение своей темы, проверьте факты и вставьте ссылку.</span><span class="kz">Бір промптты таңдап, өз тақырыбыңыздың түсіндірмесін жасаңыз, деректерді тексеріп, сілтемені қойыңыз.</span></p>
+    <label class="chk"><input type="checkbox" data-k="t3a"><span class="ru">Страница создана и факты проверены</span><span class="kz">Бет жасалды және деректер тексерілді</span></label>
+    <input type="url" class="mylink" data-k="link1" placeholder="https://g.co/gemini/share/…">
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="sec" id="s4">
+  <div class="sec-h"><div class="num">4</div><h2><span class="ru">Рабочий лист с автопроверкой</span><span class="kz">Автотексерісі бар жұмыс парағы</span></h2></div>
+  <p class="lead"><span class="ru">Ученик сразу видит, где ошибся, а вы экономите время на проверке.</span><span class="kz">Оқушы қай жерде қателескенін бірден көреді, ал сіз тексеруге уақыт үнемдейсіз.</span></p>
+  <span class="demo-label"><span class="ru">Пример результата · мини-лист</span><span class="kz">Нәтиже мысалы · шағын парақ</span></span>
+  <div class="card" id="wsDemo"></div>
+  <h3><span class="ru">Промпты для рабочих листов</span><span class="kz">Жұмыс парақтарына арналған промпттар</span></h3>
+  <div class="plist" data-ids="p_ws,p_diff,p_exit"></div>
+</section>
+
+<!-- S5 GAMES -->
+<section class="sec" id="s5">
+  <div class="sec-h"><div class="num">5</div><h2><span class="ru">Игры для интерактивной доски</span><span class="kz">Интерактивті тақтаға арналған ойындар</span></h2></div>
+  <p class="lead"><span class="ru">Все игры ниже — живые: выберите игру, нажмите ⛶ для полного экрана и играйте прямо на доске. Под каждой — промпт, чтобы сделать такую же по своей теме.</span><span class="kz">Төмендегі барлық ойындар — тірі: ойынды таңдап, толық экран үшін ⛶ басыңыз және тікелей тақтада ойнаңыз. Әрқайсысының астында — өз тақырыбыңыз бойынша дәл осындай ойын жасауға арналған промпт.</span></p>
+  <div class="gtabs" id="gtabs"></div>
+
+  <div class="gpanel" data-g="duel">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">Двое учеников встают у доски — каждый со своей стороны. Вопрос общий, но варианты перемешаны по-разному. Кто первым нажал верный ответ — получает очко. Ошибся — его половина «замерзает» на 2 секунды.</span><span class="kz">Екі оқушы тақтаның алдына — әрқайсысы өз жағына тұрады. Сұрақ ортақ, бірақ нұсқалар әртүрлі араласқан. Дұрыс жауапты бірінші басқан ұпай алады. Қателессе — оның жартысы 2 секундқа «қатып қалады».</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Разминка в начале урока, повторение формул и дат, «турнир на выбывание» на обобщающем уроке.</span><span class="kz">Сабақ басындағы жаттығу, формулалар мен даталарды қайталау, қорытынды сабақтағы «шығып қалу турнирі».</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="duelStage"></div></div>
+    <details class="editor"><summary>⚙ <span class="ru">Вставить свои вопросы (формат: вопрос | верный | неверный | неверный)</span><span class="kz">Өз сұрақтарыңызды қою (формат: сұрақ | дұрыс | қате | қате)</span></summary>
+      <textarea id="duelEdit"></textarea>
+      <div class="row"><button class="btn sm" id="duelSave">💾 <span class="ru">Сохранить и начать</span><span class="kz">Сақтап, бастау</span></button><button class="btn ghost sm" id="duelDef">↺ <span class="ru">Вернуть примеры</span><span class="kz">Мысалдарды қайтару</span></button></div>
+    </details>
+    <div class="plist" data-ids="g_duel"></div>
+  </div>
+
+  <div class="gpanel" data-g="tug">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">Две команды, у каждой — свой пример и своя клавиатура. Верный ответ тянет флажок к своей линии. Кто первым дотянет — победил. Команды могут меняться у доски после каждого ответа.</span><span class="kz">Екі команда, әрқайсысында — өз мысалы және өз пернетақтасы. Дұрыс жауап жалаушаны өз сызығына тартады. Бірінші тартып алған жеңеді. Командалар әр жауаптан кейін тақтада ауысып тұра алады.</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Устный счёт, единицы измерения, даты, слова — всё, где ответ короткий. В вашей версии вопросы будут по вашей теме.</span><span class="kz">Ауызша есеп, өлшем бірліктері, даталар, сөздер — жауабы қысқа болатын бәрі. Сіздің нұсқаңызда сұрақтар сіздің тақырыбыңыз бойынша болады.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="tugStage"></div></div>
+    <div class="plist" data-ids="g_tug"></div>
+  </div>
+
+  <div class="gpanel" data-g="jeop">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">Команды по очереди выбирают категорию и стоимость. Вопрос открывается на весь экран, учитель показывает ответ и отмечает, кто ответил верно.</span><span class="kz">Командалар кезекпен санат пен құнды таңдайды. Сұрақ толық экранға ашылады, мұғалім жауапты көрсетіп, кім дұрыс жауап бергенін белгілейді.</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Обобщающий урок по разделу, внеклассное мероприятие, предметная неделя.</span><span class="kz">Бөлім бойынша қорытынды сабақ, сыныптан тыс іс-шара, пән апталығы.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="jeopStage"></div></div>
+    <div class="plist" data-ids="g_jeop"></div>
+  </div>
+
+  <div class="gpanel" data-g="wheel">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">Нажмите на колесо — оно выберет номер ученика, команду или вопрос. Список можно менять. Галочка «убирать выпавшие» — чтобы никто не попался дважды.</span><span class="kz">Дөңгелекті басыңыз — ол оқушының нөмірін, команданы немесе сұрақты таңдайды. Тізімді өзгертуге болады. «Түскендерін алып тастау» белгісі — ешкім екі рет түспеуі үшін.</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Кто отвечает у доски, порядок выступлений, случайный вопрос, распределение тем проектов.</span><span class="kz">Тақтада кім жауап береді, сөйлеу реті, кездейсоқ сұрақ, жоба тақырыптарын бөлу.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="wheelStage"></div></div>
+    <div class="plist" data-ids="g_wheel"></div>
+  </div>
+
+  <div class="gpanel" data-g="mem">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">Две команды по очереди открывают по две карточки. Нашли пару «формула — название» — очко и ещё один ход. Не нашли — ход переходит соперникам.</span><span class="kz">Екі команда кезекпен екі карточкадан ашады. «Формула — атауы» жұбын тапса — ұпай және тағы бір жүріс. Таппаса — жүріс қарсыластарға өтеді.</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Термины и определения, слова KZ–RU–EN, даты и события, формулы.</span><span class="kz">Терминдер мен анықтамалар, KZ–RU–EN сөздері, даталар мен оқиғалар, формулалар.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="memStage"></div></div>
+    <div class="plist" data-ids="g_memory"></div>
+  </div>
+
+  <div class="gpanel" data-g="sort">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">Ученик пальцем перетаскивает карточки в нужную корзину. Ошибка — карточка возвращается. Можно выходить по одному: «один ученик — одна карточка».</span><span class="kz">Оқушы карточкаларды саусақпен тиісті себетке сүйреп апарады. Қате болса — карточка қайтады. Бір-бірден шығуға болады: «бір оқушы — бір карточка».</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Классификация: части речи, металлы и неметаллы, живое и неживое, причины и следствия.</span><span class="kz">Жіктеу: сөз таптары, металдар мен бейметалдар, тірі және өлі табиғат, себептер мен салдарлар.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="sortStage"></div></div>
+    <div class="plist" data-ids="g_sort"></div>
+  </div>
+
+  <div class="gpanel" data-g="tf">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Как играть</span><span class="kz">Қалай ойнау керек</span></b><p><span class="ru">60 секунд, утверждение за утверждением: «Правда» или «Ложь». Класс может отвечать хором или жестами, а у доски нажимает один ученик.</span><span class="kz">60 секунд, бірінен соң бірі тұжырым: «Шын» немесе «Жалған». Сынып бірге немесе ым-ишарамен жауап бере алады, ал тақтада бір оқушы басады.</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">Быстрая проверка понимания после объяснения, разбор типичных заблуждений.</span><span class="kz">Түсіндіруден кейін түсінуді жылдам тексеру, жиі кездесетін қате түсініктерді талдау.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="tfStage"></div></div>
+    <div class="plist" data-ids="g_tf"></div>
+  </div>
+
+  <div class="gpanel" data-g="score">
+    <div class="how">
+      <div class="card"><b>👥 <span class="ru">Что это</span><span class="kz">Бұл не</span></b><p><span class="ru">«Пульт учителя»: табло команд (названия можно менять нажатием), таймер с сигналом и случайный номер ученика без повторов.</span><span class="kz">«Мұғалім пульті»: командалар таблосы (атауын басу арқылы өзгертуге болады), дыбыс белгісі бар таймер және қайталанбайтын кездейсоқ оқушы нөмірі.</span></p></div>
+      <div class="card"><b>🎯 <span class="ru">Когда использовать</span><span class="kz">Қашан қолдану керек</span></b><p><span class="ru">На любом уроке: групповая работа на время, викторины «на бумаге», выбор отвечающего.</span><span class="kz">Кез келген сабақта: уақытпен топтық жұмыс, «қағаздағы» викториналар, жауап берушіні таңдау.</span></p></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="scoreStage"></div></div>
+    <div class="plist" data-ids="g_score"></div>
+  </div>
+
+  <h3><span class="ru">Ещё игры — только промпт, результат за 1 минуту</span><span class="kz">Тағы ойындар — тек промпт, нәтиже 1 минутта</span></h3>
+  <div class="plist" data-ids="g_mill,g_race,g_word,g_cross,g_order,g_error"></div>
+
+  <div class="task">
+    <h4>✍ <span class="ru">Практика 2 · 10 минут</span><span class="kz">2-практика · 10 минут</span></h4>
+    <p style="margin:.2em 0 .6em"><span class="ru">Выберите игру, создайте её по своей теме, проверьте на доске и вставьте ссылку.</span><span class="kz">Ойынды таңдап, оны өз тақырыбыңыз бойынша жасаңыз, тақтада тексеріп, сілтемені қойыңыз.</span></p>
+    <label class="chk"><input type="checkbox" data-k="t5a"><span class="ru">Игра работает, вопросы проверены</span><span class="kz">Ойын жұмыс істейді, сұрақтар тексерілді</span></label>
+    <input type="url" class="mylink" data-k="link2" placeholder="https://g.co/gemini/share/…">
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="sec" id="s6">
+  <div class="sec-h"><div class="num">6</div><h2><span class="ru">Доработка: короткие промпты-команды</span><span class="kz">Жетілдіру: қысқа промпт-командалар</span></h2></div>
+  <p class="lead"><span class="ru">Пишите их в том же чате Gemini после того, как страница появилась. Одна команда — одно изменение.</span><span class="kz">Бет пайда болғаннан кейін оларды сол Gemini чатына жазыңыз. Бір команда — бір өзгеріс.</span></p>
+  <div class="rgrid" id="refineGrid"></div>
+</section>
+
+<!-- S7 -->
+<section class="sec" id="s7">
+  <div class="sec-h"><div class="num">7</div><h2><span class="ru">Публикация и безопасность</span><span class="kz">Жариялау және қауіпсіздік</span></h2></div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">🔗 <span class="ru">Поделиться ссылкой</span><span class="kz">Сілтемемен бөлісу</span></h3>
+      <ol class="steps">
+        <li><span class="ru">Пройдите страницу сами, как ученик, в режиме предпросмотра.</span><span class="kz">Алдын ала қарау режимінде бетті оқушы ретінде өзіңіз өтіп шығыңыз.</span></li>
+        <li><span class="ru">В правом верхнем углу Canvas нажмите <kbd>Поделиться</kbd> / <kbd>Share</kbd>.</span><span class="kz">Canvas-тың оң жақ жоғарғы бұрышында <kbd>Бөлісу</kbd> / <kbd>Share</kbd> басыңыз.</span></li>
+        <li><span class="ru">Создайте публичную ссылку и нажмите <kbd>Копировать</kbd> — она вида g.co/gemini/share/…</span><span class="kz">Жалпыға ортақ сілтеме жасап, <kbd>Көшіру</kbd> басыңыз — ол g.co/gemini/share/… түрінде болады.</span></li>
+        <li><span class="ru">Отправьте ссылку в группу класса или откройте на интерактивной доске.</span><span class="kz">Сілтемені сынып тобына жіберіңіз немесе интерактивті тақтада ашыңыз.</span></li>
+      </ol>
+      <h3>💾 <span class="ru">Сохранить как файл (работает без интернета)</span><span class="kz">Файл ретінде сақтау (интернетсіз жұмыс істейді)</span></h3>
+      <ol class="steps">
+        <li><span class="ru">Откройте вкладку <kbd>Код</kbd> и скопируйте весь код.</span><span class="kz"><kbd>Код</kbd> қойындысын ашып, бүкіл кодты көшіріңіз.</span></li>
+        <li><span class="ru">Вставьте в Блокнот → <kbd>Сохранить как</kbd> → имя <b>igra.html</b>, тип «Все файлы», кодировка UTF-8.</span><span class="kz">Блокнотқа қойыңыз → <kbd>Басқаша сақтау</kbd> → атауы <b>oiyn.html</b>, түрі «Барлық файлдар», кодтау UTF-8.</span></li>
+        <li><span class="ru">Откройте файл двойным щелчком — он запустится в браузере на доске.</span><span class="kz">Файлды екі рет басып ашыңыз — ол тақтадағы браузерде іске қосылады.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">🛡 <span class="ru">Чек-лист перед уроком</span><span class="kz">Сабақ алдындағы чек-парақ</span></h3>
+      <div class="card">
+        <label class="chk"><input type="checkbox" data-k="c1"><span class="ru">Проверил(а) все факты и ответы — ИИ может ошибаться</span><span class="kz">Барлық деректер мен жауаптарды тексердім — ЖИ қателесуі мүмкін</span></label>
+        <label class="chk"><input type="checkbox" data-k="c2"><span class="ru">В приложении нет ФИО, оценок и телефонов учеников</span><span class="kz">Қосымшада оқушылардың аты-жөні, бағалары мен телефондары жоқ</span></label>
+        <label class="chk"><input type="checkbox" data-k="c3"><span class="ru">Помню: всё, что приложение сохраняет «для всех», видно любому, у кого есть ссылка</span><span class="kz">Есімде: қосымша «барлығы үшін» сақтайтынның бәрін сілтемесі бар кез келген адам көреді</span></label>
+        <label class="chk"><input type="checkbox" data-k="c4"><span class="ru">Проверил(а) на доске: текст виден с последней парты</span><span class="kz">Тақтада тексердім: мәтін соңғы партадан көрінеді</span></label>
+        <label class="chk"><input type="checkbox" data-k="c5"><span class="ru">Сохранил(а) HTML-копию на компьютер или флешку</span><span class="kz">HTML көшірмесін компьютерге немесе флешкаға сақтадым</span></label>
+      </div>
+      <div class="note"><span class="ru">Публичная ссылка Gemini открывается на сайте gemini.google.com. Если в школе он недоступен — используйте сохранённый HTML-файл.</span><span class="kz">Gemini жалпыға ортақ сілтемесі gemini.google.com сайтында ашылады. Егер мектепте ол қолжетімсіз болса — сақталған HTML-файлды пайдаланыңыз.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="sec" id="s8">
+  <div class="sec-h"><div class="num">8</div><h2><span class="ru">Идеи по предметам</span><span class="kz">Пәндер бойынша идеялар</span></h2></div>
+  <p class="lead"><span class="ru">Нажмите на свой предмет — он подставится во все промпты.</span><span class="kz">Өз пәніңізді басыңыз — ол барлық промпттарға қойылады.</span></p>
+  <div class="subj" id="subjGrid"></div>
+</section>
+
+<!-- S9 -->
+<section class="sec" id="s9">
+  <div class="sec-h"><div class="num">9</div><h2><span class="ru">Банк промптов</span><span class="kz">Промпттар банкі</span></h2></div>
+  <p class="lead"><span class="ru">Все промпты тетради в одном месте — с поиском и фильтром.</span><span class="kz">Дәптердің барлық промпттары бір жерде — іздеу және сүзгі арқылы.</span></p>
+  <div class="bankbar"><input type="text" id="bankSearch"><div class="fchips" id="bankFilter"></div></div>
+  <div class="plist" id="bankList"></div>
+</section>
+
+<!-- S10 -->
+<section class="sec" id="s10">
+  <div class="sec-h"><div class="num">✅</div><h2><span class="ru">Итог практикума</span><span class="kz">Практикум қорытындысы</span></h2></div>
+  <div class="grid2">
+    <div class="card">
+      <b><span class="ru">Я умею…</span><span class="kz">Мен істей аламын…</span></b>
+      <label class="chk"><input type="checkbox" data-k="r1"><span class="ru">создавать HTML-страницу в Gemini Canvas</span><span class="kz">Gemini Canvas-та HTML-бет жасауды</span></label>
+      <label class="chk"><input type="checkbox" data-k="r2"><span class="ru">писать промпт по формуле из 7 блоков</span><span class="kz">7 блоктан тұратын формула бойынша промпт жазуды</span></label>
+      <label class="chk"><input type="checkbox" data-k="r3"><span class="ru">дорабатывать результат короткими командами</span><span class="kz">нәтижені қысқа командалармен жетілдіруді</span></label>
+      <label class="chk"><input type="checkbox" data-k="r4"><span class="ru">публиковать страницу по ссылке и сохранять HTML</span><span class="kz">бетті сілтеме арқылы жариялауды және HTML сақтауды</span></label>
+      <label class="chk"><input type="checkbox" data-k="r5"><span class="ru">проводить игру на интерактивной доске</span><span class="kz">интерактивті тақтада ойын өткізуді</span></label>
+    </div>
+    <div class="card">
+      <b><span class="ru">Мои ссылки</span><span class="kz">Менің сілтемелерім</span></b>
+      <p style="margin:.4em 0;color:var(--muted);font-size:15px"><span class="ru">Сохраняются только в этом браузере.</span><span class="kz">Тек осы браузерде сақталады.</span></p>
+      <label class="f"><span class="ru">Объяснение темы</span><span class="kz">Тақырып түсіндірмесі</span><input type="url" class="mylink" data-k="link1" placeholder="https://g.co/gemini/share/…"></label>
+      <label class="f" style="margin-top:10px"><span class="ru">Игра для доски</span><span class="kz">Тақтаға арналған ойын</span><input type="url" class="mylink" data-k="link2" placeholder="https://g.co/gemini/share/…"></label>
+      <label class="f" style="margin-top:10px"><span class="ru">Идея на следующий урок</span><span class="kz">Келесі сабаққа идея</span><input type="text" class="mylink" data-k="idea"></label>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>CyberFormula³ · <span class="ru">Практикум для учителей · Сайты и игры для урока с ИИ</span><span class="kz">Мұғалімдерге арналған практикум · ЖИ көмегімен сабаққа арналған сайттар мен ойындар</span> · 2026</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== helpers ========== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function save(k,v){try{localStorage.setItem('cf_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem('cf_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+let LANG=load('lang','ru'); if(LANG!=='ru'&&LANG!=='kz')LANG='ru';
+const L=(ru,kz)=>LANG==='kz'?kz:ru;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let actx;
+function beep(f=660,d=.12,type='sine',vol=.15){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(actx.destination);const t=actx.currentTime;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const good=()=>{beep(660,.1);setTimeout(()=>beep(990,.16),90)};
+const bad=()=>beep(170,.25,'square',.06);
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.15),i*140));
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
+function copyText(t){
+  const done=()=>toast(L('Скопировано ✓ Вставьте в Gemini','Көшірілді ✓ Gemini-ге қойыңыз'));
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback())}else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Ctrl+C')}ta.remove()}
+}
+
+/* ========== theme & lang ========== */
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themeBtn').textContent=t==='dark'?'☀️':'🌙';save('theme',t)}
+applyTheme(load('theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
+$('#themeBtn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* ========== prompt variables ========== */
+const SUBJECTS={ru:['Математика','Алгебра','Геометрия','Физика','Химия','Биология','География','История Казахстана','Всемирная история','Казахский язык и литература','Русский язык и литература','Английский язык','Информатика','Естествознание','Познание мира','Музыка','Художественный труд','Физическая культура','Основы права','Глобальные компетенции'],
+ kz:['Математика','Алгебра','Геометрия','Физика','Химия','Биология','География','Қазақстан тарихы','Дүниежүзі тарихы','Қазақ тілі мен әдебиеті','Орыс тілі мен әдебиеті','Ағылшын тілі','Информатика','Жаратылыстану','Дүниетану','Музыка','Көркем еңбек','Дене шынықтыру','Құқық негіздері','Жаһандық құзыреттер']};
+const V=load('vars',{subject:'',grade:'7',topic:'',plang:'bi'});
+const DEF={ru:{subject:'Биология',topic:'Фотосинтез'},kz:{subject:'Биология',topic:'Фотосинтез'}};
+const PLANG={ru:{bi:'на двух языках — казахском и русском, с переключателем KZ/RU вверху',kz:'на казахском языке',ru:'на русском языке'},
+ kz:{bi:'екі тілде — қазақша және орысша, жоғарыда KZ/RU ауыстырғышымен',kz:'қазақ тілінде',ru:'орыс тілінде'}};
+const PLANG_LABEL={ru:{bi:'KZ + RU (переключатель)',kz:'Казахский',ru:'Русский'},kz:{bi:'KZ + RU (ауыстырғыш)',kz:'Қазақша',ru:'Орысша'}};
+const TAIL={ru:'Технические требования: один HTML-файл (HTML, CSS и JS внутри), без внешних библиотек, без регистрации и без сбора данных учеников. Оформление для интерактивной доски: формат 16:9, шрифт не меньше 24px, кнопки не меньше 60px, высокий контраст, всё работает от касания пальцем. Добавь переключатель дневной/ночной темы и кнопку «Во весь экран».',
+ kz:'Техникалық талаптар: бір HTML-файл (HTML, CSS және JS ішінде), сыртқы кітапханаларсыз, тіркелусіз және оқушылардың деректерін жинамай. Интерактивті тақтаға арналған безендіру: 16:9 форматы, қаріп кемінде 24px, батырмалар кемінде 60px, жоғары контраст, бәрі саусақпен басқанда жұмыс істейді. Күндізгі/түнгі тақырып ауыстырғышын және «Толық экран» батырмасын қос.'};
+const EDITOR={ru:'Добавь кнопку ⚙, где учитель может вставить свои вопросы списком в формате «вопрос | верный ответ | неверный | неверный»; изменения сохраняются в браузере.',
+ kz:'Мұғалім өз сұрақтарын «сұрақ | дұрыс жауап | қате | қате» форматында тізіммен қоя алатын ⚙ батырмасын қос; өзгерістер браузерде сақталады.'};
+
+/* ========== prompts ========== */
+const CATS={start:['Старт','Бастау'],topic:['Новая тема','Жаңа тақырып'],ws:['Рабочий лист','Жұмыс парағы'],game:['Игра','Ойын'],refine:['Доработка','Жетілдіру']};
+const P=[
+{id:'p_first',cat:'start',ru:['Первый сайт за 2 минуты','Ты — опытный учитель и веб-дизайнер. Создай одностраничный сайт для урока по предмету «{subject}» в {grade} классе на тему «{topic}». На странице: яркий заголовок, цель урока одной фразой, 3 ключевых понятия в карточках (при нажатии карточка раскрывает объяснение), блок «Вопрос дня» с кнопкой «Показать ответ». Текст {plang}. {tail}'],
+ kz:['2 минуттағы алғашқы сайт','Сен — тәжірибелі мұғалім және веб-дизайнерсің. «{subject}» пәнінен {grade}-сыныпқа арналған «{topic}» тақырыбындағы сабаққа бір беттік сайт жаса. Бетте: жарқын тақырып, бір сөйлеммен сабақ мақсаты, карточкалардағы 3 негізгі ұғым (басқанда түсіндірме ашылады), «Күн сұрағы» блогы және «Жауапты көрсету» батырмасы. Мәтін {plang}. {tail}']},
+{id:'p_explain',cat:'topic',ru:['Интерактивный конспект новой темы','Ты — методист и учитель предмета «{subject}». Сделай интерактивный конспект новой темы «{topic}» для {grade} класса. Структура: 1) «Зачем это знать» — пример из жизни в Казахстане; 2) объяснение из 4–5 блоков, каждый раскрывается по нажатию, с иконкой и простым языком; 3) после каждого блока — мини-вопрос «Проверь себя» с мгновенной проверкой; 4) глоссарий терминов; 5) итоговый вывод в 3 пунктах. Все факты должны соответствовать школьной программе. Текст {plang}. {tail}'],
+ kz:['Жаңа тақырыптың интерактивті конспектісі','Сен — әдіскер және «{subject}» пәнінің мұғалімісің. {grade}-сыныпқа арналған «{topic}» жаңа тақырыбының интерактивті конспектісін жаса. Құрылымы: 1) «Мұны не үшін білу керек» — Қазақстандағы өмірден мысал; 2) 4–5 блоктан тұратын түсіндірме, әр блок басқанда ашылады, белгішесі бар және қарапайым тілмен жазылған; 3) әр блоктан кейін бірден тексерілетін «Өзіңді тексер» шағын сұрағы; 4) терминдер глоссарийі; 5) 3 тармақтан тұратын қорытынды. Барлық деректер мектеп бағдарламасына сай болсын. Мәтін {plang}. {tail}']},
+{id:'p_story',cat:'topic',ru:['Пошаговое объяснение «историей»','Объясни тему «{topic}» ({subject}, {grade} класс) как пошаговую историю из 6 экранов с кнопками «Назад» и «Далее» и полосой прогресса. На каждом экране: короткий текст (не больше 3 предложений), большая иллюстрация из эмодзи или простого SVG, анимация появления. На последнем экране — 3 вопроса с выбором ответа и итоговый результат. Текст {plang}. {tail}'],
+ kz:['«Әңгіме» түріндегі қадамдық түсіндірме','«{topic}» тақырыбын ({subject}, {grade}-сынып) «Артқа» және «Келесі» батырмалары мен прогресс жолағы бар 6 экраннан тұратын қадамдық әңгіме ретінде түсіндір. Әр экранда: қысқа мәтін (3 сөйлемнен аспасын), эмодзиден немесе қарапайым SVG-ден үлкен иллюстрация, пайда болу анимациясы. Соңғы экранда — жауап таңдайтын 3 сұрақ және қорытынды нәтиже. Мәтін {plang}. {tail}']},
+{id:'p_sim',cat:'topic',ru:['Симулятор-лаборатория с ползунками','Создай интерактивную модель-симулятор по теме «{topic}» ({subject}, {grade} класс). Ученик двигает 2–3 ползунка (параметры процесса), а на экране сразу меняются схема, график или анимация и подпись с объяснением, что произошло. Добавь 3 задания-исследования «Что будет, если…?» с проверкой ответа. Текст {plang}. {tail}'],
+ kz:['Жүгірткілері бар симулятор-зертхана','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) интерактивті модель-симулятор жаса. Оқушы 2–3 жүгірткіні (процестің параметрлерін) жылжытады, ал экранда сызба, график немесе анимация және не болғанын түсіндіретін жазу бірден өзгереді. «Егер… болса, не болады?» деген жауабы тексерілетін 3 зерттеу тапсырмасын қос. Мәтін {plang}. {tail}']},
+{id:'p_timeline',cat:'topic',ru:['Интерактивная схема или лента времени','Сделай интерактивную схему по теме «{topic}» ({subject}, {grade} класс): если тема про события — кликабельная лента времени, если про строение или процесс — схема с «горячими точками». При нажатии на элемент открывается карточка: название, 2–3 предложения объяснения, интересный факт. Внизу — режим «Проверь себя»: элементы перемешиваются, и их нужно расставить по местам. Текст {plang}. {tail}'],
+ kz:['Интерактивті сызба немесе уақыт таспасы','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) интерактивті сызба жаса: тақырып оқиғалар туралы болса — басылатын уақыт таспасы, құрылым немесе процесс туралы болса — «белсенді нүктелері» бар сызба. Элементті басқанда карточка ашылады: атауы, 2–3 сөйлем түсіндірме, қызықты дерек. Төменде — «Өзіңді тексер» режимі: элементтер араласады, оларды орнына қою керек. Мәтін {plang}. {tail}']},
+{id:'p_gloss',cat:'topic',ru:['Трёхъязычные флеш-карточки терминов','Создай набор из 12 флеш-карточек с терминами по теме «{topic}» ({subject}, {grade} класс). Лицевая сторона — термин на казахском, русском и английском; обратная (переворот по нажатию с 3D-анимацией) — определение простыми словами и пример. Добавь кнопки «Перемешать», «Знаю» / «Повторить» и счётчик выученных карточек. {tail}'],
+ kz:['Терминдердің үш тілді флеш-карточкалары','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) терминдері бар 12 флеш-карточкадан тұратын жинақ жаса. Алдыңғы жағы — қазақ, орыс және ағылшын тіліндегі термин; артқы жағы (басқанда 3D-анимациямен аударылады) — қарапайым сөзбен анықтама және мысал. «Араластыру», «Білемін» / «Қайталау» батырмаларын және үйренілген карточкалар санағышын қос. {tail}']},
+{id:'p_ws',cat:'ws',ru:['Рабочий лист с автопроверкой','Создай интерактивный рабочий лист по теме «{topic}» ({subject}, {grade} класс). Вверху поле «Имя и класс». 6 заданий разных типов: выбор ответа, ввод короткого ответа, заполнение пропусков в тексте, соединение пар, расстановка по порядку, открытый вопрос «Объясни своими словами». Кнопка «Проверить» подсвечивает верные ответы зелёным, неверные — красным и показывает подсказку; итог — баллы и процент. Добавь кнопку «Печать / PDF» с аккуратной версией для печати. Текст {plang}. {tail}'],
+ kz:['Автотексерісі бар жұмыс парағы','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) интерактивті жұмыс парағын жаса. Жоғарыда «Аты-жөні және сыныбы» өрісі. Әртүрлі типтегі 6 тапсырма: жауап таңдау, қысқа жауап енгізу, мәтіндегі бос орындарды толтыру, жұптарды сәйкестендіру, ретімен орналастыру, «Өз сөзіңмен түсіндір» ашық сұрағы. «Тексеру» батырмасы дұрыс жауаптарды жасылмен, қатесін қызылмен белгілеп, кеңес көрсетеді; қорытынды — ұпай және пайыз. Басып шығаруға арналған ұқыпты нұсқасы бар «Басып шығару / PDF» батырмасын қос. Мәтін {plang}. {tail}']},
+{id:'p_diff',cat:'ws',ru:['Дифференцированный лист: уровни A / B / C','Сделай дифференцированный рабочий лист по теме «{topic}» ({subject}, {grade} класс) с тремя уровнями: A — базовый (знать и вспомнить), B — средний (применить), C — продвинутый (проанализировать и создать). Ученик сам выбирает уровень на стартовом экране; в каждом уровне 4 задания с автопроверкой и подсказками по кнопке «💡». В конце — дескрипторы: что умеет ученик, выполнивший задания. Текст {plang}. {tail}'],
+ kz:['Сараланған парақ: A / B / C деңгейлері','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) үш деңгейлі сараланған жұмыс парағын жаса: A — базалық (білу және еске түсіру), B — орта (қолдану), C — жоғары (талдау және құру). Оқушы деңгейді бастапқы экранда өзі таңдайды; әр деңгейде автотексерісі және «💡» батырмасы арқылы кеңестері бар 4 тапсырма. Соңында — дескрипторлар: тапсырмаларды орындаған оқушы не істей алады. Мәтін {plang}. {tail}']},
+{id:'p_exit',cat:'ws',ru:['Выходной билет и рефлексия','Создай страницу «Выходной билет» для конца урока по теме «{topic}» ({subject}, {grade} класс): шкала настроения из 5 эмодзи, техника «3-2-1» (3 вещи, которые я узнал; 2 интересных факта; 1 вопрос), ползунок «Насколько я понял тему» от 0 до 100%. После отправки — анимация благодарности. Ответы никуда не отправляются: учитель видит сводку на экране «Итоги класса» только на этом устройстве. Текст {plang}. {tail}'],
+ kz:['Шығу билеті және рефлексия','«{topic}» тақырыбындағы сабақтың соңына ({subject}, {grade}-сынып) «Шығу билеті» бетін жаса: 5 эмодзиден тұратын көңіл-күй шкаласы, «3-2-1» әдісі (білген 3 нәрсе; 2 қызықты дерек; 1 сұрақ), 0-ден 100%-ға дейінгі «Тақырыпты қаншалықты түсіндім» жүгірткісі. Жібергеннен кейін — алғыс анимациясы. Жауаптар ешқайда жіберілмейді: мұғалім жиынтықты «Сынып қорытындысы» экранында тек осы құрылғыда көреді. Мәтін {plang}. {tail}']},
+
+{id:'g_duel',cat:'game',ru:['Дуэль у доски','Создай игру «Дуэль у доски» по теме «{topic}» ({subject}, {grade} класс). Экран интерактивной доски разделён пополам: слева игрок 1 (синий), справа игрок 2 (малиновый). Оба видят один и тот же вопрос, но варианты ответа у каждого перемешаны по-своему. Кто первым нажмёт верный ответ, получает очко; за неверный ответ его половина блокируется на 2 секунды. Сверху крупный счёт и таймер на 15 секунд, звук и анимация при верном ответе, после 10 вопросов — экран победителя с конфетти. Подготовь 15 вопросов по теме. {editor} Текст {plang}. {tail}'],
+ kz:['Тақтадағы жекпе-жек','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Тақтадағы жекпе-жек» ойынын жаса. Интерактивті тақта экраны екіге бөлінген: сол жақта 1-ойыншы (көк), оң жақта 2-ойыншы (таңқурай түсті). Екеуі де бір сұрақты көреді, бірақ жауап нұсқалары әрқайсысында әртүрлі ретпен араласқан. Дұрыс жауапты бірінші басқан ойыншы ұпай алады; қате жауап үшін оның жартысы 2 секундқа бұғатталады. Жоғарыда ірі есеп және 15 секундтық таймер, дұрыс жауапқа дыбыс пен анимация, 10 сұрақтан кейін — конфеттиі бар жеңімпаз экраны. Тақырып бойынша 15 сұрақ дайында. {editor} Мәтін {plang}. {tail}']},
+{id:'g_tug',cat:'game',ru:['Перетягивание каната','Создай игру «Перетягивание каната» для двух команд по теме «{topic}» ({subject}, {grade} класс). В центре экрана — анимированный канат с флажком. У каждой команды своя половина экрана со своим вопросом (вопросы разные, чтобы не подсматривали) и большими кнопками ответов. Каждый верный ответ тянет канат на шаг к своей команде; кто дотянет флажок до своей линии — побеждает. Добавь звуки, анимацию рывка и кнопку «Новая игра». Подготовь по 15 вопросов для каждой стороны. {editor} Текст {plang}. {tail}'],
+ kz:['Арқан тартыс','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) екі командаға арналған «Арқан тартыс» ойынын жаса. Экранның ортасында — жалаушасы бар анимацияланған арқан. Әр команданың өз сұрағы бар экранның өз жартысы (көшірмеу үшін сұрақтар әртүрлі) және ірі жауап батырмалары. Әр дұрыс жауап арқанды өз командасына бір қадам тартады; жалаушаны өз сызығына дейін тартқан команда жеңеді. Дыбыстарды, серпу анимациясын және «Жаңа ойын» батырмасын қос. Әр жаққа 15 сұрақтан дайында. {editor} Мәтін {plang}. {tail}']},
+{id:'g_jeop',cat:'game',ru:['Своя игра','Создай игру «Своя игра» по теме «{topic}» ({subject}, {grade} класс): табло из 5 категорий по 5 вопросов стоимостью 100–500. При нажатии на клетку вопрос открывается на весь экран с таймером 30 секунд и кнопкой «Показать ответ»; учитель отмечает, какая команда ответила верно (до 4 команд, названия можно менять), очки начисляются автоматически, сыгранные клетки гаснут. Добавь 2 клетки «Кот в мешке» с двойными очками и финальный экран с рейтингом команд. {editor} Текст {plang}. {tail}'],
+ kz:['Өз ойыны','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Өз ойыны» ойынын жаса: 5 санаттан, әрқайсысында құны 100–500 болатын 5 сұрақтан тұратын табло. Ұяшықты басқанда сұрақ 30 секундтық таймермен және «Жауапты көрсету» батырмасымен толық экранға ашылады; мұғалім қай команда дұрыс жауап бергенін белгілейді (4 командаға дейін, атауларын өзгертуге болады), ұпайлар автоматты түрде қосылады, ойналған ұяшықтар сөнеді. Екі есе ұпай беретін 2 «Қаптағы мысық» ұяшығын және командалар рейтингі бар соңғы экранды қос. {editor} Мәтін {plang}. {tail}']},
+{id:'g_wheel',cat:'game',ru:['Колесо фортуны','Создай «Колесо фортуны» для урока: большое красочное колесо, которое крутится от касания с плавным замедлением и звуком трещотки. Секторы задаются списком в поле (номера учеников, команды или вопросы). Выпавший сектор показывается крупно на весь экран; есть галочка «убирать выпавшие», чтобы не было повторов. Подготовь стартовый список из 12 вопросов по теме «{topic}» ({subject}, {grade} класс). Текст {plang}. {tail}'],
+ kz:['Бақыт дөңгелегі','Сабаққа арналған «Бақыт дөңгелегін» жаса: жанасқанда бірте-бірте баяулап айналатын және сықырлаған дыбысы бар үлкен түрлі-түсті дөңгелек. Секторлар өрістегі тізім арқылы беріледі (оқушылардың нөмірлері, командалар немесе сұрақтар). Түскен сектор толық экранға ірі көрсетіледі; қайталанбауы үшін «түскендерін алып тастау» белгісі бар. «{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) 12 сұрақтан тұратын бастапқы тізім дайында. Мәтін {plang}. {tail}']},
+{id:'g_memory',cat:'game',ru:['Найди пару (memory)','Создай игру «Найди пару» по теме «{topic}» ({subject}, {grade} класс): 16 карточек рубашкой вверх, 8 пар «термин — определение» (или «формула — название», «слово KZ — слово RU»). Карточки переворачиваются с 3D-анимацией, совпавшие пары подсвечиваются и остаются открытыми. Режим для двух команд: ходят по очереди, у каждой свой счёт, при совпадении команда ходит ещё раз. Счётчик ходов и время. Добавь кнопку ⚙, где учитель может вставить свои пары в формате «термин | определение». Текст {plang}. {tail}'],
+ kz:['Жұбын тап (memory)','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Жұбын тап» ойынын жаса: беті жабық 16 карточка, «термин — анықтама» (немесе «формула — атауы», «KZ сөзі — RU сөзі») 8 жұбы. Карточкалар 3D-анимациямен аударылады, сәйкес келген жұптар белгіленіп, ашық қалады. Екі командаға арналған режим: кезекпен жүреді, әрқайсысының өз есебі бар, жұп тапса команда тағы бір рет жүреді. Жүрістер санағышы және уақыт. Мұғалім өз жұптарын «термин | анықтама» форматында қоя алатын ⚙ батырмасын қос. Мәтін {plang}. {tail}']},
+{id:'g_sort',cat:'game',ru:['Сортировка по корзинам','Создай игру «Сортировка» по теме «{topic}» ({subject}, {grade} класс): на экране 12 карточек-понятий и 2–3 корзины-категории. Ученик перетаскивает карточку пальцем в нужную корзину (перетаскивание должно работать на сенсорной доске через pointer events). Верно — карточка «прилипает» с зелёной подсветкой, неверно — возвращается на место с покачиванием. В конце — время и количество ошибок. Добавь кнопку ⚙, где учитель задаёт свои категории и понятия. Текст {plang}. {tail}'],
+ kz:['Себеттерге сұрыптау','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Сұрыптау» ойынын жаса: экранда 12 ұғым-карточка және 2–3 себет-санат. Оқушы карточканы саусағымен тиісті себетке сүйреп апарады (сүйреу сенсорлы тақтада pointer events арқылы жұмыс істеуі керек). Дұрыс болса — карточка жасыл түспен «жабысады», қате болса — тербеліп орнына қайтады. Соңында — уақыт және қателер саны. Мұғалім өз санаттары мен ұғымдарын бере алатын ⚙ батырмасын қос. Мәтін {plang}. {tail}']},
+{id:'g_tf',cat:'game',ru:['Правда или ложь — блиц','Создай блиц-игру «Правда или ложь» по теме «{topic}» ({subject}, {grade} класс): на экране крупно появляется утверждение и две огромные кнопки «Правда ✅» и «Ложь ❌». На всю игру 60 секунд, за верный ответ +1 и серия-комбо, после ответа на 2 секунды показывается короткое пояснение. В конце — результат и список ошибок с правильными ответами. Подготовь 20 утверждений. Добавь кнопку ⚙ для своих утверждений в формате «утверждение | правда/ложь | пояснение». Текст {plang}. {tail}'],
+ kz:['Шын ба, жалған ба — блиц','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Шын ба, жалған ба» блиц-ойынын жаса: экранда тұжырым ірі болып шығады және «Шын ✅», «Жалған ❌» деген екі үлкен батырма. Бүкіл ойынға 60 секунд, дұрыс жауапқа +1 және комбо-серия, жауаптан кейін 2 секундқа қысқа түсіндірме көрсетіледі. Соңында — нәтиже және дұрыс жауаптары бар қателер тізімі. 20 тұжырым дайында. Өз тұжырымдарыңызды «тұжырым | шын/жалған | түсіндірме» форматында қосуға арналған ⚙ батырмасын қос. Мәтін {plang}. {tail}']},
+{id:'g_score',cat:'game',ru:['Пульт учителя: табло, таймер, жребий','Создай «Пульт учителя» для интерактивной доски: табло на 2–4 команды с крупными кнопками +1 и −1 и редактируемыми названиями; таймер с кнопками 30 с, 1, 3 и 5 минут и звуком в конце; генератор случайного номера ученика от 1 до N без повторов; кнопка «Тишина 🤫» с большим индикатором шума через микрофон (включается только по нажатию, звук никуда не отправляется). Текст {plang}. {tail}'],
+ kz:['Мұғалім пульті: табло, таймер, жеребе','Интерактивті тақтаға арналған «Мұғалім пультін» жаса: ірі +1 және −1 батырмалары және өзгертілетін атаулары бар 2–4 командаға арналған табло; 30 с, 1, 3 және 5 минут батырмалары және соңында дыбысы бар таймер; 1-ден N-ге дейінгі қайталанбайтын кездейсоқ оқушы нөмірінің генераторы; микрофон арқылы үлкен шу индикаторы бар «Тыныштық 🤫» батырмасы (тек басқанда қосылады, дыбыс ешқайда жіберілмейді). Мәтін {plang}. {tail}']},
+{id:'g_mill',cat:'game',ru:['«Кто хочет стать знатоком?»','Создай игру «Кто хочет стать знатоком?» в стиле телевикторины по теме «{topic}» ({subject}, {grade} класс): 12 вопросов возрастающей сложности, лесенка баллов сбоку, несгораемые уровни, подсказки «50/50», «Помощь класса» (диаграмма, которую учитель заполняет по поднятым рукам) и «Звонок другу» (таймер 30 секунд). Драматичная подсветка ответов и звуки. {editor} Текст {plang}. {tail}'],
+ kz:['«Кім білгір болғысы келеді?»','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) телевикторина стиліндегі «Кім білгір болғысы келеді?» ойынын жаса: күрделілігі артып отыратын 12 сұрақ, бүйірінде ұпай баспалдағы, күйіп кетпейтін деңгейлер, «50/50», «Сыныптың көмегі» (мұғалім көтерілген қолдар бойынша толтыратын диаграмма) және «Досқа қоңырау» (30 секундтық таймер) кеңестері. Жауаптардың әсерлі жарығы және дыбыстар. {editor} Мәтін {plang}. {tail}']},
+{id:'g_race',cat:'game',ru:['Космическая гонка команд','Создай игру «Космическая гонка» для 4 команд по теме «{topic}» ({subject}, {grade} класс): у каждой команды своя ракета на дорожке к планете. Учитель выводит вопрос на экран, команды пишут ответ на листочках, учитель нажимает на ракеты команд, ответивших верно, — они продвигаются вперёд с анимацией пламени. Первая долетевшая — побеждает. {editor} Текст {plang}. {tail}'],
+ kz:['Командалардың ғарыштық жарысы','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) 4 командаға арналған «Ғарыштық жарыс» ойынын жаса: әр команданың планетаға апаратын жолда өз зымыраны бар. Мұғалім сұрақты экранға шығарады, командалар жауапты парақшаға жазады, мұғалім дұрыс жауап берген командалардың зымырандарын басады — олар жалын анимациясымен алға жылжиды. Бірінші ұшып жеткені жеңеді. {editor} Мәтін {plang}. {tail}']},
+{id:'g_word',cat:'game',ru:['Угадай слово (поле чудес)','Создай игру «Угадай слово» по теме «{topic}» ({subject}, {grade} класс): загаданный термин закрыт плитками, есть подсказка-определение и экранная клавиатура с буквами казахского и русского алфавита (включая ә, ғ, қ, ң, ө, ұ, ү, һ, і). Верная буква открывается во всех местах, за неверную — минус попытка (не больше 6). 10 терминов, счёт очков для двух команд. Текст {plang}. {tail}'],
+ kz:['Сөзді тап (ғажайып алаң)','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Сөзді тап» ойынын жаса: жасырылған термин тақташалармен жабылған, анықтама-кеңес және қазақ пен орыс әліпбиінің әріптері бар экрандық пернетақта (ә, ғ, қ, ң, ө, ұ, ү, һ, і қоса алғанда). Дұрыс әріп барлық орында ашылады, қате әріп үшін — бір әрекет азаяды (6-дан аспайды). 10 термин, екі командаға ұпай есебі. Мәтін {plang}. {tail}']},
+{id:'g_cross',cat:'game',ru:['Интерактивный кроссворд','Создай интерактивный кроссворд по теме «{topic}» ({subject}, {grade} класс) из 10 терминов: сетка строится автоматически, вопросы по горизонтали и вертикали справа, ввод с экранной клавиатуры (казахский и русский алфавит), кнопки «Проверить», «Подсказка: открыть букву» и «Показать ответы». Текст {plang}. {tail}'],
+ kz:['Интерактивті сөзжұмбақ','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) 10 терминнен тұратын интерактивті сөзжұмбақ жаса: тор автоматты түрде құрылады, көлденең және тік сұрақтар оң жақта, экрандық пернетақтадан енгізу (қазақ және орыс әліпбиі), «Тексеру», «Кеңес: әріпті ашу» және «Жауаптарды көрсету» батырмалары. Мәтін {plang}. {tail}']},
+{id:'g_order',cat:'game',ru:['Расставь по порядку','Создай игру «Расставь по порядку» по теме «{topic}» ({subject}, {grade} класс): 6–8 карточек (этапы процесса, события, шаги решения) перемешаны, ученик перетаскивает их пальцем в правильный порядок. Кнопка «Проверить» подсвечивает верные позиции; после победы показывается полная схема с пояснениями. 3 раунда разной сложности. Текст {plang}. {tail}'],
+ kz:['Ретімен орналастыр','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Ретімен орналастыр» ойынын жаса: 6–8 карточка (процестің кезеңдері, оқиғалар, шешу қадамдары) араласқан, оқушы оларды саусағымен дұрыс ретке сүйреп қояды. «Тексеру» батырмасы дұрыс орындарды белгілейді; жеңістен кейін түсіндірмелері бар толық сызба көрсетіледі. Күрделілігі әртүрлі 3 раунд. Мәтін {plang}. {tail}']},
+{id:'g_error',cat:'game',ru:['Найди ошибку','Создай игру «Найди ошибку» по теме «{topic}» ({subject}, {grade} класс): на экране текст, решение задачи или схема, в которых спрятаны 3 ошибки. Ученик нажимает на ошибочное место — оно подсвечивается, и появляется правильный вариант с объяснением. 5 уровней, таймер, счёт найденных ошибок. Текст {plang}. {tail}'],
+ kz:['Қатені тап','«{topic}» тақырыбы бойынша ({subject}, {grade}-сынып) «Қатені тап» ойынын жаса: экранда 3 қате жасырылған мәтін, есептің шешімі немесе сызба. Оқушы қате орынды басады — ол белгіленіп, түсіндірмесі бар дұрыс нұсқа шығады. 5 деңгей, таймер, табылған қателер есебі. Мәтін {plang}. {tail}']},
+
+{id:'r1',cat:'refine',ru:['Крупнее для доски','Увеличь все шрифты и кнопки в 1,5 раза: ученики будут работать стоя у интерактивной доски, текст должен читаться с последней парты.'],kz:['Тақта үшін ірірек','Барлық қаріптер мен батырмаларды 1,5 есе үлкейт: оқушылар интерактивті тақтада тұрып жұмыс істейді, мәтін соңғы партадан оқылуы керек.']},
+{id:'r2',cat:'refine',ru:['Звуки','Добавь звуки: короткий сигнал за верный ответ, мягкий — за неверный, фанфары в конце. Сделай кнопку 🔇 для выключения звука.'],kz:['Дыбыстар','Дыбыстар қос: дұрыс жауапқа қысқа белгі, қатеге — жұмсақ дыбыс, соңында — фанфар. Дыбысты өшіруге арналған 🔇 батырмасын жаса.']},
+{id:'r3',cat:'refine',ru:['Перевод KZ/RU','Переведи весь интерфейс и содержание на казахский язык и добавь вверху переключатель KZ/RU. Проверь правильность казахских букв ә, ғ, қ, ң, ө, ұ, ү, һ, і.'],kz:['KZ/RU аудармасы','Бүкіл интерфейс пен мазмұнды орыс тіліне аударып, жоғарыда KZ/RU ауыстырғышын қос. Қазақ әріптерінің (ә, ғ, қ, ң, ө, ұ, ү, һ, і) дұрыстығын тексер.']},
+{id:'r4',cat:'refine',ru:['Больше вопросов и уровни','Добавь ещё 10 вопросов по теме и выбор уровня на старте: лёгкий / средний / сложный.'],kz:['Көбірек сұрақ және деңгейлер','Тақырып бойынша тағы 10 сұрақ қос және басында деңгей таңдауын жаса: жеңіл / орта / күрделі.']},
+{id:'r5',cat:'refine',ru:['Редактор для учителя','Добавь кнопку ⚙ «Редактор», где я сам могу менять вопросы и ответы; изменения сохраняются в браузере, есть кнопка «Сбросить к исходным».'],kz:['Мұғалімге арналған редактор','Сұрақтар мен жауаптарды өзім өзгерте алатын ⚙ «Редактор» батырмасын қос; өзгерістер браузерде сақталады, «Бастапқыға қайтару» батырмасы бар.']},
+{id:'r6',cat:'refine',ru:['Исправить ошибку','Не работает: [опиши, что нажимал(а) и что произошло]. Найди и исправь ошибку, остальное не меняй.'],kz:['Қатені түзету','Жұмыс істемейді: [не басқаныңды және не болғанын сипатта]. Қатені тауып, түзет, қалғанын өзгертпе.']},
+{id:'r7',cat:'refine',ru:['Стиль CyberFormula','Сделай дизайн в стиле: градиент голубой → фиолетовый → малиновый, тёмно-синий ночной режим, скруглённые карточки, современный шрифт, лёгкий «цифровой» узор на фоне.'],kz:['CyberFormula стилі','Дизайнды мына стильде жаса: көгілдір → күлгін → таңқурай градиенті, қою көк түнгі режим, дөңгеленген карточкалар, заманауи қаріп, фонда жеңіл «цифрлық» өрнек.']},
+{id:'r8',cat:'refine',ru:['Экран победителя','Добавь в конце экран победителя: название команды крупно, конфетти, фанфары и кнопку «Играть снова».'],kz:['Жеңімпаз экраны','Соңында жеңімпаз экранын қос: команда атауы ірі, конфетти, фанфар және «Қайта ойнау» батырмасы.']},
+{id:'r9',cat:'refine',ru:['Проверка фактов','Проверь все факты, вопросы и ответы на соответствие школьной программе Казахстана для этого класса. Исправь ошибки и перечисли в чате, что изменил.'],kz:['Деректерді тексеру','Барлық деректерді, сұрақтар мен жауаптарды осы сыныпқа арналған Қазақстанның мектеп бағдарламасына сәйкестігін тексер. Қателерді түзетіп, чатта не өзгерткеніңді тізіп бер.']},
+{id:'r10',cat:'refine',ru:['Под телефон ученика','Сделай так, чтобы страница удобно открывалась и на телефоне ученика: одна колонка, крупные кнопки, без горизонтальной прокрутки.'],kz:['Оқушы телефонына','Бет оқушының телефонында да ыңғайлы ашылатындай ет: бір баған, ірі батырмалар, көлденең айналдырусыз.']},
+{id:'r11',cat:'refine',ru:['Режим учителя','Добавь скрытый режим «Для учителя» (кнопка 🔑): правильные ответы, подсказки к обсуждению и идеи, как использовать страницу на уроке.'],kz:['Мұғалім режимі','Жасырын «Мұғалімге арналған» режимін қос (🔑 батырмасы): дұрыс жауаптар, талқылауға арналған кеңестер және бетті сабақта қолдану идеялары.']}
+];
+/* note: r3 KZ asks to translate to Russian (teacher writing in Kazakh adds RU) */
+
+function vals(){
+  const d=DEF[LANG];
+  return {subject:(V.subject||'').trim()||d.subject,grade:V.grade||'7',topic:(V.topic||'').trim()||d.topic,plang:PLANG[LANG][V.plang]||PLANG[LANG].bi};
+}
+function fill(text,html){
+  const v=vals();
+  let t=text.replace('{editor}',EDITOR[LANG]);
+  if(html){
+    t=esc(t).replace('{tail}','<span class="tailv">'+esc(TAIL[LANG])+'</span>');
+    return t.replace(/\{(subject|grade|topic|plang)\}/g,(m,k)=>'<mark>'+esc(v[k])+'</mark>');
+  }
+  return t.replace('{tail}',TAIL[LANG]).replace(/\{(subject|grade|topic|plang)\}/g,(m,k)=>v[k]);
+}
+const byId=id=>P.find(p=>p.id===id);
+function pcard(p){
+  const [title,text]=p[LANG];
+  return `<div class="pcard" data-id="${p.id}"><div class="phead"><span class="ptag">${L(CATS[p.cat][0],CATS[p.cat][1])}</span><h4>${esc(title)}</h4></div><pre class="ptext">${fill(text,true)}</pre><div class="pact"><button class="btn copy" data-copy="${p.id}">📋 ${L('Копировать промпт','Промптты көшіру')}</button><a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ ${L('Открыть Gemini','Gemini ашу')} ↗</a></div></div>`;
+}
+function renderPrompts(){
+  $$('.plist[data-ids]').forEach(el=>{el.innerHTML=el.dataset.ids.split(',').map(id=>pcard(byId(id))).join('')});
+  $('#refineGrid').innerHTML=P.filter(p=>p.cat==='refine').map(p=>`<div class="rcard"><p><b>${esc(p[LANG][0])}</b><br>${esc(p[LANG][1])}</p><button class="btn sm" data-copy="${p.id}" title="copy">📋</button></div>`).join('');
+  renderBank();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=byId(b.dataset.copy);copyText(fill(p[LANG][1],false));b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1200)});
+
+/* bank */
+let bankCat='all';
+function renderBank(){
+  const q=($('#bankSearch').value||'').toLowerCase();
+  $('#bankFilter').innerHTML=[['all',L('Все','Барлығы')],...Object.entries(CATS).map(([k,v])=>[k,L(v[0],v[1])])].map(([k,n])=>`<button data-c="${k}" class="${bankCat===k?'on':''}">${n} (${k==='all'?P.length:P.filter(p=>p.cat===k).length})</button>`).join('');
+  const list=P.filter(p=>(bankCat==='all'||p.cat===bankCat)&&(!q||(p[LANG][0]+' '+p[LANG][1]).toLowerCase().includes(q)));
+  $('#bankList').innerHTML=list.map(pcard).join('')||`<p class="lead">${L('Ничего не найдено','Ештеңе табылмады')}</p>`;
+}
+$('#bankSearch').addEventListener('input',renderBank);
+$('#bankFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bankCat=b.dataset.c;renderBank()});
+
+/* constructor */
+function renderCons(){
+  $('#subjList').innerHTML=SUBJECTS[LANG].map(s=>`<option value="${esc(s)}">`).join('');
+  $('#vGrade').innerHTML=Array.from({length:11},(_,i)=>`<option ${String(i+1)===String(V.grade)?'selected':''}>${i+1}</option>`).join('');
+  $('#vPlang').innerHTML=['bi','kz','ru'].map(k=>`<option value="${k}" ${V.plang===k?'selected':''}>${PLANG_LABEL[LANG][k]}</option>`).join('');
+  $('#vSubject').value=V.subject;$('#vTopic').value=V.topic;
+  $('#vSubject').placeholder=DEF[LANG].subject;$('#vTopic').placeholder=DEF[LANG].topic;
+  $('#bankSearch').placeholder=L('🔍 Поиск: дуэль, конспект, таймер…','🔍 Іздеу: жекпе-жек, конспект, таймер…');
+}
+['vSubject','vTopic','vGrade','vPlang'].forEach(id=>$('#'+id).addEventListener('input',()=>{V.subject=$('#vSubject').value;V.topic=$('#vTopic').value;V.grade=$('#vGrade').value;V.plang=$('#vPlang').value;save('vars',V);renderPrompts()}));
+
+/* subjects ideas */
+const IDEAS=[
+['Математика','Математика','⚡ Дуэль на устный счёт; 📈 симулятор графика функции с ползунками','⚡ Ауызша есепке жекпе-жек; 📈 жүгірткілері бар функция графигінің симуляторы'],
+['Физика','Физика','🔬 Симулятор: масса, сила, ускорение; ✅ «Правда или ложь» о законах','🔬 Симулятор: масса, күш, үдеу; ✅ заңдар туралы «Шын ба, жалған ба»'],
+['Химия','Химия','🃏 «Найди пару»: формула — название; 🧺 сортировка: металлы / неметаллы','🃏 «Жұбын тап»: формула — атауы; 🧺 сұрыптау: металдар / бейметалдар'],
+['Биология','Биология','🧬 Схема клетки с горячими точками; 🧺 позвоночные / беспозвоночные','🧬 Белсенді нүктелері бар жасуша сызбасы; 🧺 омыртқалылар / омыртқасыздар'],
+['География','География','🏆 «Своя игра» по регионам Казахстана; 🎡 колесо со странами и столицами','🏆 Қазақстан өңірлері бойынша «Өз ойыны»; 🎡 елдер мен астаналар дөңгелегі'],
+['История Казахстана','Қазақстан тарихы','🕰 «Расставь по порядку» события; 🗺 интерактивная лента времени','🕰 Оқиғаларды «Ретімен орналастыр»; 🗺 интерактивті уақыт таспасы'],
+['Казахский язык и литература','Қазақ тілі мен әдебиеті','🔤 «Угадай слово» с казахской клавиатурой; 📚 карточки KZ–RU–EN','🔤 Қазақ пернетақтасымен «Сөзді тап»; 📚 KZ–RU–EN карточкалары'],
+['Русский язык и литература','Орыс тілі мен әдебиеті','🔎 «Найди ошибку» в тексте; 🧺 сортировка по частям речи','🔎 Мәтіндегі «Қатені тап»; 🧺 сөз таптары бойынша сұрыптау'],
+['Английский язык','Ағылшын тілі','⚡ Дуэль на перевод слов; 🃏 memory «слово — эмодзи»','⚡ Сөз аудармасына жекпе-жек; 🃏 «сөз — эмодзи» memory'],
+['Информатика','Информатика','🧩 «Расставь по порядку» шаги алгоритма; 🔎 «Найди ошибку» в коде','🧩 Алгоритм қадамдарын «Ретімен орналастыр»; 🔎 Кодтағы «Қатені тап»'],
+['Познание мира','Дүниетану','🧺 Живое / неживое; 🎡 колесо с заданиями для пар','🧺 Тірі / өлі табиғат; 🎡 жұптарға арналған тапсырмалар дөңгелегі'],
+['Музыка','Музыка','🎵 Своя игра о композиторах Казахстана; 🃏 инструмент — название','🎵 Қазақстан композиторлары туралы «Өз ойыны»; 🃏 аспап — атауы']];
+function renderIdeas(){
+  $('#subjGrid').innerHTML=IDEAS.map((r,i)=>`<button data-i="${i}"><b>${L(r[0],r[1])}</b>${L(r[2],r[3])}</button>`).join('');
+}
+$('#subjGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=IDEAS[+b.dataset.i];V.subject=L(r[0],r[1]);save('vars',V);renderCons();renderPrompts();toast(L('Предмет подставлен во все промпты ✓','Пән барлық промпттарға қойылды ✓'));location.hash='#cons'});
+
+/* checkboxes & links */
+function initPersist(){
+  $$('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!load('chk_'+c.dataset.k,false);c.onchange=()=>{save('chk_'+c.dataset.k,c.checked);updProg()}});
+  $$('.mylink').forEach(i=>{i.value=load('lnk_'+i.dataset.k,'');i.oninput=()=>{save('lnk_'+i.dataset.k,i.value);$$('.mylink[data-k="'+i.dataset.k+'"]').forEach(o=>{if(o!==i)o.value=i.value})}});
+  updProg();
+}
+function updProg(){const all=$$('input[type=checkbox][data-k]');$('#progBar').style.width=(all.filter(c=>c.checked).length/all.length*100)+'%'}
+
+/* ========== DEMO: explainer ========== */
+const EXPL={ru:[['☀️','Растение улавливает свет','В листьях есть хлоропласты с зелёным пигментом хлорофиллом. Он поглощает энергию солнечного света.'],['💧','Вода из корней','Корни всасывают воду из почвы, и по стеблю она поднимается к листьям.'],['🌬️','Углекислый газ из воздуха','Через крошечные устьица на листе внутрь попадает углекислый газ CO₂.'],['🍬','Результат: сахар и кислород','Из воды и CO₂ с помощью света образуется глюкоза — пища растения, а кислород выходит в воздух.']],
+ kz:[['☀️','Өсімдік жарықты сіңіреді','Жапырақтарда жасыл пигмент — хлорофиллі бар хлоропластар болады. Ол күн сәулесінің энергиясын сіңіреді.'],['💧','Тамырдан келген су','Тамырлар топырақтан суды сорып алады, ол сабақ арқылы жапырақтарға көтеріледі.'],['🌬️','Ауадағы көмірқышқыл газы','Жапырақтағы ұсақ лептесіктер арқылы ішке көмірқышқыл газы CO₂ енеді.'],['🍬','Нәтиже: қант және оттегі','Жарықтың көмегімен су мен CO₂-ден глюкоза — өсімдіктің қорегі түзіледі, ал оттегі ауаға шығады.']]};
+let exI=0;
+function renderExplain(){
+  const st=EXPL[LANG],el=$('#explainDemo');
+  if(exI<st.length){const s=st[exI];
+    el.innerHTML=`<div class="dots">${st.map((_,i)=>`<i class="${i<=exI?'on':''}"></i>`).join('')}<i class=""></i></div><div class="ex"><div class="ico" key="${exI}">${s[0]}</div><div><h3 style="margin-top:0">${L('Шаг','Қадам')} ${exI+1}. ${s[1]}</h3><p style="font-size:19px">${s[2]}</p></div></div><div class="toolrow" style="justify-content:flex-start"><button class="btn ghost sm" id="exB" ${exI?'':'disabled'}>← ${L('Назад','Артқа')}</button><button class="btn sm" id="exN">${L('Далее','Келесі')} →</button></div>`;
+  }else{
+    const opts=shuffle([[L('Кислород O₂','Оттегі O₂'),1],[L('Углекислый газ CO₂','Көмірқышқыл газы CO₂'),0],[L('Азот N₂','Азот N₂'),0]]);
+    el.innerHTML=`<div class="dots">${st.map(()=>'<i class="on"></i>').join('')}<i class="on"></i></div><h3 style="margin-top:0">🧠 ${L('Проверь себя: какой газ растение выделяет при фотосинтезе?','Өзіңді тексер: фотосинтез кезінде өсімдік қандай газ бөледі?')}</h3><div class="choice">${opts.map(o=>`<button data-v="${o[1]}">${o[0]}</button>`).join('')}</div><div class="toolrow" style="justify-content:flex-start"><button class="btn ghost sm" id="exR">↺ ${L('Сначала','Басынан')}</button></div>`;
+    $$('.choice button',el).forEach(b=>b.onclick=()=>{if(b.dataset.v==='1'){b.classList.add('ok');good()}else{b.classList.add('no');bad()}});
+  }
+  const B=$('#exB'),N=$('#exN'),R=$('#exR');
+  if(B)B.onclick=()=>{exI--;renderExplain()}; if(N)N.onclick=()=>{exI++;renderExplain()}; if(R)R.onclick=()=>{exI=0;renderExplain()};
+}
+
+/* ========== DEMO: worksheet ========== */
+function renderWS(){
+  const el=$('#wsDemo');
+  el.innerHTML=`<div class="wsq"><b>1.</b> ${L('Где в клетке растения происходит фотосинтез?','Өсімдік жасушасында фотосинтез қай жерде жүреді?')}<div class="choice" data-q="1">${shuffle([[L('В хлоропластах','Хлоропластарда'),1],[L('В митохондриях','Митохондрияларда'),0],[L('В ядре','Ядрода'),0]]).map(o=>`<button data-v="${o[1]}">${o[0]}</button>`).join('')}</div></div>
+  <div class="wsq"><b>2.</b> ${L('Запишите химическую формулу воды:','Судың химиялық формуласын жазыңыз:')} <input type="text" class="gap" id="ws2" placeholder="…"></div>
+  <div class="wsq"><b>3.</b> ${L('Заполните пропуски: при фотосинтезе растения выделяют','Бос орындарды толтырыңыз: фотосинтез кезінде өсімдіктер')} <input class="gap" id="ws3a" placeholder="…"> ${L('и образуют','бөледі және')} <input class="gap" id="ws3b" placeholder="…"> ${L('.','түзеді.')}</div>
+  <div class="toolrow" style="justify-content:flex-start;align-items:center"><button class="btn" id="wsCheck">✔ ${L('Проверить','Тексеру')}</button><b id="wsRes" style="font-size:20px"></b></div>`;
+  let pick=null;
+  $$('.choice button',el).forEach(b=>b.onclick=()=>{$$('.choice button',el).forEach(x=>x.classList.remove('ok','no'));pick=b;b.style.outline='3px solid var(--g2)';$$('.choice button',el).forEach(x=>{if(x!==b)x.style.outline=''})});
+  $('#wsCheck').onclick=()=>{
+    let s=0;
+    if(pick){const ok=pick.dataset.v==='1';pick.classList.add(ok?'ok':'no');if(ok)s++}
+    const norm=v=>v.toLowerCase().replace(/\s/g,'').replace(/₂/g,'2').replace(/н/g,'h').replace(/о/g,'o');
+    const c=(id,okf)=>{const i=$('#'+id);const ok=okf(i.value);i.classList.toggle('okk',ok);i.classList.toggle('nok',!ok);if(ok)s++};
+    c('ws2',v=>norm(v)==='h2o');
+    c('ws3a',v=>/кислород|оттег|o2/i.test(norm(v)+v));
+    c('ws3b',v=>/глюкоз|сахар|қант|органи/i.test(v));
+    $('#wsRes').textContent=`${s} / 4 · ${Math.round(s/4*100)}%`;
+    s===4?fanfare():beep(440,.15);
+  };
+}
+
+/* ========== fullscreen wrapper ========== */
+function fsButton(stage){
+  const b=document.createElement('button');b.className='btn ghost sm fsbtn';b.innerHTML='⛶';b.title='Fullscreen';
+  b.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen();else if(stage.webkitRequestFullscreen)stage.webkitRequestFullscreen()};
+  stage.appendChild(b);
+}
+function setStage(stage,html){stage.innerHTML=html;fsButton(stage)}
+function winnerHTML(title,sub){return `<div class="winner"><div style="font-size:70px">🏆</div><div class="big">${title}</div><p style="font-size:20px">${sub||''}</p><button class="btn" data-again>↺ ${L('Играть снова','Қайта ойнау')}</button></div>`}
+
+/* ========== GAME: duel ========== */
+const DUEL_DEF={
+ru:`7 × 8 = ? | 56 | 54 | 48 | 64
+Столица Казахстана? | Астана | Алматы | Шымкент | Караганда
+H₂O — это… | вода | соль | кислород | водород
+Сколько сторон у шестиугольника? | 6 | 5 | 8 | 7
+Ближайшая к Солнцу планета? | Меркурий | Венера | Марс | Земля
+Где у растения идёт фотосинтез? | в листьях | в корнях | в цветке | в семени
+Автор «Слов назидания» (Қара сөздер)? | Абай | М. Ауэзов | Ы. Алтынсарин | Ш. Уалиханов
+«Яблоко» по-английски? | apple | orange | table | pear
+√81 = ? | 9 | 8 | 7 | 81
+Сколько градусов в прямом угле? | 90° | 180° | 45° | 60°
+При какой температуре кипит вода (у моря)? | 100 °C | 90 °C | 0 °C | 120 °C
+Самая длинная река в Казахстане? | Ертіс (Иртыш) | Урал | Или | Сырдарья`,
+kz:`7 × 8 = ? | 56 | 54 | 48 | 64
+Қазақстанның астанасы? | Астана | Алматы | Шымкент | Қарағанды
+H₂O — бұл… | су | тұз | оттегі | сутегі
+Алтыбұрыштың неше қабырғасы бар? | 6 | 5 | 8 | 7
+Күнге ең жақын планета? | Меркурий | Шолпан | Марс | Жер
+Өсімдікте фотосинтез қай жерде жүреді? | жапырақта | тамырда | гүлде | тұқымда
+«Қара сөздердің» авторы? | Абай | М. Әуезов | Ы. Алтынсарин | Ш. Уәлиханов
+«Алма» ағылшынша? | apple | orange | table | pear
+√81 = ? | 9 | 8 | 7 | 81
+Тік бұрыш неше градус? | 90° | 180° | 45° | 60°
+Су қай температурада қайнайды (теңіз деңгейінде)? | 100 °C | 90 °C | 0 °C | 120 °C
+Қазақстандағы ең ұзын өзен? | Ертіс | Жайық | Іле | Сырдария`};
+const parseQ=t=>t.split('\n').map(s=>s.split('|').map(x=>x.trim()).filter(Boolean)).filter(p=>p.length>=3).map(p=>({q:p[0],a:p.slice(1)}));
+const Duel={
+  init(){this.st=$('#duelStage');$('#duelEdit').value=load('duel_'+LANG,null)||DUEL_DEF[LANG];this.reset()},
+  reset(){const src=load('duel_'+LANG,null)||DUEL_DEF[LANG];this.list=shuffle(parseQ(src));this.total=Math.min(10,this.list.length);this.i=0;this.sc=[0,0];this.lock=[0,0];this.busy=0;this.render()},
+  render(){
+    if(this.i>=this.total){const w=this.sc[0]===this.sc[1]?L('Ничья!','Тең түсті!'):L('Победил игрок ','Жеңген ойыншы ')+(this.sc[0]>this.sc[1]?1:2);setStage(this.st,winnerHTML(w,`${this.sc[0]} : ${this.sc[1]}`));fanfare();$('[data-again]',this.st).onclick=()=>this.reset();return}
+    const q=this.list[this.i];
+    setStage(this.st,`<div class="duel-top"><div class="sc p1">${this.sc[0]}</div><div class="dq"><small>${L('Вопрос','Сұрақ')} ${this.i+1} / ${this.total}</small>${esc(q.q)}</div><div class="sc p2">${this.sc[1]}</div></div>
+    <div class="duel-halves">${[0,1].map(s=>`<div class="half h${s}" data-s="${s}"><div class="who">${s?'🟣':'🔵'} ${L('Игрок','Ойыншы')} ${s+1}</div><div class="opts">${shuffle(q.a.map((t,k)=>({t,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join('')}</div></div>`).join('')}</div>`);
+    $$('.half',this.st).forEach(h=>h.addEventListener('pointerdown',e=>{const b=e.target.closest('.opt');if(b)this.answer(+h.dataset.s,+b.dataset.k,b,h)}));
+  },
+  answer(s,k,b,h){
+    if(this.busy||this.lock[s])return;
+    if(k===0){this.busy=1;this.sc[s]++;b.classList.add('ok');h.classList.add('win');good();$$('.sc',this.st)[s].textContent=this.sc[s];setTimeout(()=>{this.i++;this.busy=0;this.render()},1100)}
+    else{b.classList.add('no');bad();this.lock[s]=1;h.classList.add('locked');setTimeout(()=>{this.lock[s]=0;h.classList.remove('locked')},2000)}
+  }
+};
+$('#duelSave').onclick=()=>{const t=$('#duelEdit').value;if(parseQ(t).length<1){toast(L('Нужен хотя бы 1 вопрос','Кемінде 1 сұрақ керек'));return}save('duel_'+LANG,t);Duel.reset();toast(L('Сохранено ✓','Сақталды ✓'))};
+$('#duelDef').onclick=()=>{try{localStorage.removeItem('cf_duel_'+LANG)}catch(e){}$('#duelEdit').value=DUEL_DEF[LANG];Duel.reset()};
+
+/* ========== GAME: tug of war ========== */
+function genQ(){const r=Math.random();let a,b;
+  if(r<.4){a=rand(2,9);b=rand(2,9);return{t:`${a} × ${b}`,v:a*b}}
+  if(r<.75){a=rand(10,60);b=rand(5,39);return{t:`${a} + ${b}`,v:a+b}}
+  a=rand(20,90);b=rand(1,a-1);return{t:`${a} − ${b}`,v:a-b}}
+const Tug={
+  init(){this.st=$('#tugStage');this.reset()},
+  reset(){this.pos=0;this.q=[genQ(),genQ()];this.inp=['',''];this.done=0;
+    setStage(this.st,`<div class="tug-field"><div class="team t1">💪 ${L('Команда 1','1-команда')}</div><div class="team t2">${L('Команда 2','2-команда')} 💪</div><div class="tug-line l"></div><div class="tug-line r"></div><div class="rope"><div class="knot" style="left:50%">🚩</div></div></div>
+    <div class="tug-sides">${[0,1].map(s=>`<div class="tside s${s}" data-s="${s}"><div class="tq"></div><div class="tinp"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></div>`).join('')}</div>`);
+    $$('.tside',this.st).forEach(sd=>sd.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)this.key(+sd.dataset.s,b.dataset.k)}));
+    this.upd(0);this.upd(1);
+  },
+  upd(s){const sd=$$('.tside',this.st)[s];$('.tq',sd).textContent=this.q[s].t+' = ?';$('.tinp',sd).innerHTML=this.inp[s]||'&nbsp;';$('.knot',this.st).style.left=(50+this.pos*8)+'%'},
+  key(s,k){
+    if(this.done)return;
+    if(k==='⌫')this.inp[s]=this.inp[s].slice(0,-1);
+    else if(k==='OK'){
+      if(this.inp[s]==='')return;
+      if(+this.inp[s]===this.q[s].v){this.pos+=s?1:-1;good();this.q[s]=genQ()}
+      else{bad();const t=$$('.tinp',this.st)[s];t.classList.remove('no');void t.offsetWidth;t.classList.add('no')}
+      this.inp[s]='';
+    } else if(this.inp[s].length<4)this.inp[s]+=k;
+    this.upd(s);
+    if(Math.abs(this.pos)>=5){this.done=1;setTimeout(()=>{setStage(this.st,winnerHTML(this.pos<0?L('Победила команда 1!','1-команда жеңді!'):L('Победила команда 2!','2-команда жеңді!')));fanfare();$('[data-again]',this.st).onclick=()=>this.reset()},600)}
+  }
+};
+
+/* ========== GAME: jeopardy ========== */
+const JEOP={ru:{c:['Математика','География','Биология'],q:[[['5² = ?','25'],['Чему равна сумма углов треугольника?','180°'],['Решите: 3x + 5 = 20','x = 5']],[['Какое море омывает запад Казахстана?','Каспийское море'],['Высшая точка Казахстана?','Пик Хан-Тенгри'],['Озеро, одна часть которого пресная, а другая солёная?','Балхаш']],[['Какой орган перекачивает кровь?','Сердце'],['Как называется зелёный пигмент растений?','Хлорофилл'],['Сколько хромосом в клетках тела человека?','46']]]},
+ kz:{c:['Математика','География','Биология'],q:[[['5² = ?','25'],['Үшбұрыш бұрыштарының қосындысы неге тең?','180°'],['Шеш: 3x + 5 = 20','x = 5']],[['Қазақстанның батысын қай теңіз шайып жатыр?','Каспий теңізі'],['Қазақстанның ең биік нүктесі?','Хан Тәңірі шыңы'],['Бір бөлігі тұщы, екінші бөлігі тұзды көл?','Балқаш']],[['Қанды қай мүше айдайды?','Жүрек'],['Өсімдіктердің жасыл пигменті қалай аталады?','Хлорофилл'],['Адам денесінің жасушаларында неше хромосома бар?','46']]]}};
+const Jeop={
+  init(){this.st=$('#jeopStage');this.reset()},
+  reset(){this.used={};this.sc=[0,0];this.render()},
+  render(){const d=JEOP[LANG];
+    if(Object.keys(this.used).length===9){const w=this.sc[0]===this.sc[1]?L('Ничья!','Тең түсті!'):(this.sc[0]>this.sc[1]?L('Победила команда 1!','1-команда жеңді!'):L('Победила команда 2!','2-команда жеңді!'));setStage(this.st,winnerHTML(w,`${this.sc[0]} : ${this.sc[1]}`));fanfare();$('[data-again]',this.st).onclick=()=>this.reset();return}
+    setStage(this.st,`<div class="jboard">${d.c.map((c,ci)=>`<div class="jcol"><div class="jcat">${c}</div>${[100,200,300].map((v,vi)=>`<button class="jcell ${this.used[ci+'-'+vi]?'used':''}" data-c="${ci}" data-v="${vi}">${v}</button>`).join('')}</div>`).join('')}</div>
+    <div class="jscore">${[0,1].map(t=>`<div class="jteam t${t}">${L('Команда '+(t+1),(t+1)+'-команда')}: <b>${this.sc[t]}</b></div>`).join('')}</div>`);
+    $$('.jcell',this.st).forEach(b=>b.onclick=()=>this.open(+b.dataset.c,+b.dataset.v));
+  },
+  open(ci,vi){const [q,a]=JEOP[LANG].q[ci][vi],val=(vi+1)*100;
+    const ov=document.createElement('div');ov.className='jq';
+    ov.innerHTML=`<div style="opacity:.7;font-weight:700">${JEOP[LANG].c[ci]} · ${val}</div><div class="q">${esc(q)}</div><div class="a hidden">${esc(a)}</div><div class="toolrow"><button class="btn" data-a>👁 ${L('Показать ответ','Жауапты көрсету')}</button></div><div class="toolrow hidden" data-who><button class="btn" style="background:var(--p1)" data-t="0">+${val} ${L('Команда 1','1-команда')}</button><button class="btn" style="background:var(--p2)" data-t="1">+${val} ${L('Команда 2','2-команда')}</button><button class="btn ghost" data-t="-1">${L('Никто','Ешкім')}</button></div>`;
+    this.st.appendChild(ov);
+    $('[data-a]',ov).onclick=e=>{$('.a',ov).classList.remove('hidden');e.target.closest('.toolrow').classList.add('hidden');$('[data-who]',ov).classList.remove('hidden');beep(520,.15)};
+    $$('[data-t]',ov).forEach(b=>b.onclick=()=>{const t=+b.dataset.t;if(t>=0){this.sc[t]+=val;good()}this.used[ci+'-'+vi]=1;this.render()});
+  }
+};
+
+/* ========== GAME: wheel ========== */
+const WCOL=['#29a8e0','#4a55c9','#8b3fb3','#dc3a86','#14a37f','#f2a93b'];
+const Wheel={
+  init(){this.st=$('#wheelStage');this.text=load('wheel',null)||Array.from({length:12},(_,i)=>i+1).join('\n');this.rot=0;this.spinning=0;this.build()},
+  items(){return this.text.split('\n').map(s=>s.trim()).filter(Boolean)},
+  build(){
+    setStage(this.st,`<div class="wheel"><div class="wbox"><div class="wptr"></div><canvas width="800" height="800"></canvas></div>
+    <div><div class="wres">🎡</div><p style="text-align:center;color:var(--muted)">${L('Нажмите на колесо, чтобы крутить','Айналдыру үшін дөңгелекті басыңыз')}</p>
+    <label class="f">${L('Секторы (каждый с новой строки): номера, команды или вопросы','Секторлар (әрқайсысы жаңа жолдан): нөмірлер, командалар немесе сұрақтар')}<textarea id="wText" style="min-height:110px">${esc(this.text)}</textarea></label>
+    <label class="chk"><input type="checkbox" id="wRemove"> ${L('Убирать выпавшие','Түскендерін алып тастау')}</label></div></div>`);
+    this.cv=$('canvas',this.st);this.ctx=this.cv.getContext('2d');
+    $('#wText').oninput=e=>{this.text=e.target.value;save('wheel',this.text);this.draw()};
+    this.cv.onclick=()=>this.spin();this.draw();
+  },
+  draw(){const c=this.ctx,it=this.items(),n=Math.max(it.length,1),R=390,seg=2*Math.PI/n;c.clearRect(0,0,800,800);
+    c.save();c.translate(400,400);
+    for(let i=0;i<n;i++){const a=this.rot+i*seg;c.beginPath();c.moveTo(0,0);c.arc(0,0,R,a,a+seg);c.closePath();c.fillStyle=WCOL[i%WCOL.length];if(n%WCOL.length===1&&i===n-1&&n>1)c.fillStyle=WCOL[2];c.fill();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=3;c.stroke();
+      c.save();c.rotate(a+seg/2);c.fillStyle='#fff';c.font=`700 ${n>16?26:n>10?34:42}px Montserrat,Arial`;c.textAlign='right';c.textBaseline='middle';let t=it[i]||'';if(t.length>16)t=t.slice(0,15)+'…';c.fillText(t,R-24,0);c.restore()}
+    c.beginPath();c.arc(0,0,56,0,2*Math.PI);c.fillStyle='#fff';c.fill();c.font='800 40px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#4a55c9';c.fillText('GO',0,2);c.restore()},
+  idxAt(rot){const n=this.items().length,seg=2*Math.PI/n;let a=(-Math.PI/2-rot)%(2*Math.PI);if(a<0)a+=2*Math.PI;return Math.floor(a/seg)%n},
+  spin(){if(this.spinning||this.items().length<2)return;this.spinning=1;$('.wres',this.st).textContent='…';
+    const start=this.rot,delta=2*Math.PI*(5+Math.random()*3),dur=4500,t0=performance.now();let last=this.idxAt(start);
+    const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);this.rot=start+delta*e;this.draw();const ix=this.idxAt(this.rot);if(ix!==last){last=ix;beep(1200,.03,'square',.04)}
+      if(p<1)requestAnimationFrame(step);else{this.spinning=0;const it=this.items(),w=it[ix];$('.wres',this.st).textContent=w;fanfare();
+        if($('#wRemove').checked){it.splice(ix,1);this.text=it.join('\n');$('#wText').value=this.text;save('wheel',this.text);setTimeout(()=>this.draw(),900)}}};
+    requestAnimationFrame(step)}
+};
+
+/* ========== GAME: memory ========== */
+const MEMP=[['H₂O','Вода','Су'],['CO₂','Углекислый газ','Көмірқышқыл газы'],['NaCl','Поваренная соль','Ас тұзы'],['O₂','Кислород','Оттегі'],['Fe','Железо','Темір'],['Au','Золото','Алтын']];
+const Mem={
+  init(){this.st=$('#memStage');this.reset()},
+  reset(){this.cards=shuffle(MEMP.flatMap((p,i)=>[{id:i,t:p[0]},{id:i,t:L(p[1],p[2])}]));this.open=[];this.sc=[0,0];this.turn=0;this.found=0;this.busy=0;
+    setStage(this.st,`<div class="mbar"><div class="tA" style="background:var(--p1)"></div><div class="tB" style="background:var(--p2)"></div></div><div class="mem">${this.cards.map((c,i)=>`<div class="mcard" data-i="${i}"><div class="in"><div class="fa">⚗️</div><div class="ba">${esc(c.t)}</div></div></div>`).join('')}</div>`);
+    $$('.mcard',this.st).forEach(el=>el.onclick=()=>this.flip(+el.dataset.i,el));this.bar()},
+  bar(){const A=$('.tA',this.st),B=$('.tB',this.st);A.textContent=`${L('Команда 1','1-команда')}: ${this.sc[0]}`;B.textContent=`${L('Команда 2','2-команда')}: ${this.sc[1]}`;A.classList.toggle('on',this.turn===0);B.classList.toggle('on',this.turn===1)},
+  flip(i,el){if(this.busy||el.classList.contains('open')||el.classList.contains('ok'))return;el.classList.add('open');beep(700,.05);this.open.push([i,el]);
+    if(this.open.length===2){const[[a,ea],[b,eb]]=this.open;this.open=[];
+      if(this.cards[a].id===this.cards[b].id){ea.classList.add('ok');eb.classList.add('ok');this.sc[this.turn]++;this.found++;good();this.bar();
+        if(this.found===MEMP.length)setTimeout(()=>{const w=this.sc[0]===this.sc[1]?L('Ничья!','Тең түсті!'):(this.sc[0]>this.sc[1]?L('Победила команда 1!','1-команда жеңді!'):L('Победила команда 2!','2-команда жеңді!'));setStage(this.st,winnerHTML(w,`${this.sc[0]} : ${this.sc[1]}`));fanfare();$('[data-again]',this.st).onclick=()=>this.reset()},900)}
+      else{this.busy=1;setTimeout(()=>{ea.classList.remove('open');eb.classList.remove('open');this.turn=1-this.turn;this.busy=0;this.bar()},1000)}}}
+};
+
+/* ========== GAME: sort ========== */
+const SORTD={ru:{c:['Млекопитающие 🐋','Птицы 🐦'],i:[['Кит',0],['Летучая мышь',0],['Дельфин',0],['Лошадь',0],['Сайгак',0],['Пингвин',1],['Страус',1],['Беркут',1],['Воробей',1],['Фламинго',1]]},
+ kz:{c:['Сүтқоректілер 🐋','Құстар 🐦'],i:[['Кит',0],['Жарқанат',0],['Дельфин',0],['Жылқы',0],['Киік',0],['Пингвин',1],['Түйеқұс',1],['Бүркіт',1],['Торғай',1],['Қоқиқаз',1]]}};
+const Sort={
+  init(){this.st=$('#sortStage');this.reset()},
+  reset(){const d=SORTD[LANG];this.err=0;this.left=d.i.length;this.t0=null;
+    setStage(this.st,`<div class="sitems">${shuffle(d.i).map(x=>`<div class="scard" data-c="${x[1]}">${esc(x[0])}</div>`).join('')}</div><div class="baskets">${d.c.map((c,i)=>`<div class="basket" data-c="${i}" style="border-color:${i?'var(--p2)':'var(--p1)'}"><h5>${c}</h5><div class="bitems"></div></div>`).join('')}</div>`);
+    $$('.scard',this.st).forEach(cd=>this.drag(cd))},
+  drag(cd){cd.addEventListener('pointerdown',e=>{if(cd.classList.contains('placed'))return;e.preventDefault();if(!this.t0)this.t0=Date.now();cd.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY;cd.classList.add('drag');
+    const mv=ev=>{cd.style.transform=`translate(${ev.clientX-sx}px,${ev.clientY-sy}px)`};
+    const up=ev=>{cd.removeEventListener('pointermove',mv);cd.removeEventListener('pointerup',up);cd.removeEventListener('pointercancel',up);
+      cd.style.visibility='hidden';const t=document.elementFromPoint(ev.clientX,ev.clientY);cd.style.visibility='';cd.classList.remove('drag');cd.style.transform='';
+      const b=t&&t.closest('.basket');
+      if(b&&this.st.contains(b)){if(b.dataset.c===cd.dataset.c){$('.bitems',b).appendChild(cd);cd.classList.add('placed');good();if(--this.left===0)this.win()}
+        else{this.err++;bad();cd.classList.add('shake');setTimeout(()=>cd.classList.remove('shake'),450)}}};
+    cd.addEventListener('pointermove',mv);cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up)})},
+  win(){const s=Math.round((Date.now()-this.t0)/1000);setTimeout(()=>{setStage(this.st,winnerHTML(L('Всё рассортировано!','Барлығы сұрыпталды!'),`⏱ ${s} ${L('с','с')} · ❌ ${L('ошибок','қате')}: ${this.err}`));fanfare();$('[data-again]',this.st).onclick=()=>this.reset()},500)}
+};
+
+/* ========== GAME: true/false ========== */
+const TFD={ru:[['Солнце — это звезда.',1,'Да, Солнце — ближайшая к нам звезда.'],['У паука 6 ног.',0,'У паука 8 ног, 6 ног — у насекомых.'],['Вода замерзает при 0 °C.',1,'Верно, при нормальном давлении.'],['Астана — самый большой по населению город Казахстана.',0,'Самый большой по населению — Алматы.'],['0,5 = 1/2.',1,'Половина — это 0,5.'],['Кит — это рыба.',0,'Кит — млекопитающее: дышит лёгкими и кормит детёнышей молоком.'],['Сумма углов треугольника — 180°.',1,'Для любого треугольника на плоскости.'],['Абай Кунанбаев написал «Слова назидания».',1,'Да, «Қара сөздер» — его прозаическое произведение.'],['Свет распространяется быстрее звука.',1,'Поэтому молнию мы видим раньше, чем слышим гром.'],['2³ = 6.',0,'2³ = 2 × 2 × 2 = 8.'],['Растения при фотосинтезе поглощают кислород.',0,'Поглощают CO₂, а выделяют кислород.'],['В английском алфавите 26 букв.',1,'Верно: от A до Z.']],
+ kz:[['Күн — жұлдыз.',1,'Иә, Күн — бізге ең жақын жұлдыз.'],['Өрмекшінің 6 аяғы бар.',0,'Өрмекшінің 8 аяғы бар, 6 аяқ — жәндіктерде.'],['Су 0 °C-та қатады.',1,'Дұрыс, қалыпты қысымда.'],['Астана — Қазақстандағы халқы ең көп қала.',0,'Халқы ең көп қала — Алматы.'],['0,5 = 1/2.',1,'Жарты — бұл 0,5.'],['Кит — балық.',0,'Кит — сүтқоректі: өкпемен тыныс алады және төлін сүтпен қоректендіреді.'],['Үшбұрыш бұрыштарының қосындысы — 180°.',1,'Жазықтықтағы кез келген үшбұрыш үшін.'],['«Қара сөздерді» Абай Құнанбайұлы жазған.',1,'Иә, бұл оның прозалық шығармасы.'],['Жарық дыбыстан жылдам таралады.',1,'Сондықтан найзағайды күннің күркірегенін естігенше көреміз.'],['2³ = 6.',0,'2³ = 2 × 2 × 2 = 8.'],['Фотосинтез кезінде өсімдіктер оттегін сіңіреді.',0,'CO₂ сіңіреді, ал оттегін бөледі.'],['Ағылшын әліпбиінде 26 әріп бар.',1,'Дұрыс: A-дан Z-ге дейін.']]};
+const TF={
+  init(){this.st=$('#tfStage');clearInterval(this.tm);setStage(this.st,`<div class="winner"><div style="font-size:70px">✅❌</div><div class="big">${L('Правда или ложь?','Шын ба, жалған ба?')}</div><p style="font-size:20px">${L('60 секунд · отвечайте как можно быстрее','60 секунд · мүмкіндігінше тез жауап беріңіз')}</p><button class="btn" data-go>▶ ${L('Старт','Бастау')}</button></div>`);$('[data-go]',this.st).onclick=()=>this.start()},
+  start(){this.list=shuffle(TFD[LANG]);this.i=0;this.s=0;this.combo=0;this.left=60;this.wrong=[];this.busy=0;
+    setStage(this.st,`<div class="tf"><div class="tfbar"><span>⏱ <b class="tl">60</b></span><span>⭐ <b class="ts">0</b> <small class="tc"></small></span></div><div class="tfs"></div><div class="tfbtns"><button class="t" data-v="1">${L('Правда','Шын')} ✅</button><button class="f" data-v="0">${L('Ложь','Жалған')} ❌</button></div><div class="tfexp"></div></div>`);
+    $$('.tfbtns button',this.st).forEach(b=>b.onclick=()=>this.ans(+b.dataset.v));this.show();
+    clearInterval(this.tm);this.tm=setInterval(()=>{this.left--;const tl=$('.tl',this.st);if(tl)tl.textContent=this.left;if(this.left<=0)this.end()},1000)},
+  show(){if(this.i>=this.list.length){this.list=this.list.concat(shuffle(TFD[LANG]))}$('.tfs',this.st).textContent=this.list[this.i][0];$('.tfexp',this.st).textContent=''},
+  ans(v){if(this.busy)return;const q=this.list[this.i];this.busy=1;
+    if(v===q[1]){this.s++;this.combo++;good();$('.tfexp',this.st).innerHTML='✅ '+esc(q[2])}else{this.combo=0;bad();this.wrong.push(q);$('.tfexp',this.st).innerHTML='❌ '+esc(q[2])}
+    $('.ts',this.st).textContent=this.s;$('.tc',this.st).textContent=this.combo>1?`🔥 ×${this.combo}`:'';
+    setTimeout(()=>{this.busy=0;this.i++;if(this.left>0)this.show()},1300)},
+  end(){clearInterval(this.tm);const uniq=[...new Map(this.wrong.map(w=>[w[0],w])).values()];
+    setStage(this.st,winnerHTML(`⭐ ${this.s}`,uniq.length?`<b>${L('Разберём ошибки:','Қателерді талдайық:')}</b><br>`+uniq.map(w=>`${esc(w[0])} — <b>${w[1]?L('правда','шын'):L('ложь','жалған')}</b>`).join('<br>'):L('Без ошибок!','Қатесіз!')));fanfare();$('[data-again]',this.st).onclick=()=>this.start()}
+};
+
+/* ========== GAME: teacher console ========== */
+const Score={
+  init(){this.st=$('#scoreStage');clearInterval(this.tm);this.sc=[0,0];this.sec=60;this.left=60;this.run=0;this.N=25;this.drawn=[];
+    setStage(this.st,`<div class="board"><div class="tm a"><div class="nm" contenteditable="true">${L('Команда 1','1-команда')}</div><div class="pts">0</div><button data-t="0" data-d="-1">−</button><button data-t="0" data-d="1">+</button></div>
+    <div class="clock"><div class="t">01:00</div><div class="row">${[30,60,180,300].map(s=>`<button class="btn ghost sm" data-s="${s}">${s<60?s+' '+L('с','с'):s/60+' '+L('мин','мин')}</button>`).join('')}</div><div class="row"><button class="btn sm" data-run>▶ / ⏸</button><button class="btn ghost sm" data-rs>↺</button></div></div>
+    <div class="tm b"><div class="nm" contenteditable="true">${L('Команда 2','2-команда')}</div><div class="pts">0</div><button data-t="1" data-d="-1">−</button><button data-t="1" data-d="1">+</button></div></div>
+    <div class="rnd"><b>🎲 ${L('Случайный ученик №','Кездейсоқ оқушы №')}</b><span class="n">—</span><label>1…<input type="number" min="2" max="60" value="25" class="rN"></label><button class="btn" data-rnd>${L('Выбрать','Таңдау')}</button><button class="btn ghost sm" data-rr>↺</button><span class="dr" style="color:var(--muted)"></span></div>`);
+    $$('.tm button',this.st).forEach(b=>b.onclick=()=>{const t=+b.dataset.t;this.sc[t]=Math.max(0,this.sc[t]+ +b.dataset.d);$$('.pts',this.st)[t].textContent=this.sc[t];+b.dataset.d>0?good():beep(300,.08)});
+    $$('[data-s]',this.st).forEach(b=>b.onclick=()=>{this.sec=this.left=+b.dataset.s;this.run=0;this.tick()});
+    $('[data-run]',this.st).onclick=()=>{if(this.left<=0)this.left=this.sec;this.run=!this.run;this.tick()};
+    $('[data-rs]',this.st).onclick=()=>{this.run=0;this.left=this.sec;this.tick()};
+    $('[data-rnd]',this.st).onclick=()=>this.pick();$('[data-rr]',this.st).onclick=()=>{this.drawn=[];$('.n',this.st).textContent='—';$('.dr',this.st).textContent=''};
+    $('.rN',this.st).oninput=e=>{this.N=Math.max(2,+e.target.value||2);this.drawn=[]};
+    this.tm=setInterval(()=>{if(this.run&&this.left>0){this.left--;this.tick();if(this.left===0){this.run=0;[0,300,600].forEach(d=>setTimeout(()=>beep(880,.3,'square',.1),d))}}},1000);this.tick()},
+  tick(){const t=$('.clock .t',this.st);if(!t)return;t.textContent=String(Math.floor(this.left/60)).padStart(2,'0')+':'+String(this.left%60).padStart(2,'0');t.classList.toggle('end',this.left===0)},
+  pick(){const pool=[];for(let i=1;i<=this.N;i++)if(!this.drawn.includes(i))pool.push(i);if(!pool.length){toast(L('Все номера уже выпали','Барлық нөмір түсіп қойды'));return}
+    let k=0;const el=$('.n',this.st);const iv=setInterval(()=>{el.textContent=pool[rand(0,pool.length-1)];beep(900,.02,'square',.03);if(++k>14){clearInterval(iv);const n=pool[rand(0,pool.length-1)];this.drawn.push(n);el.textContent=n;good();$('.dr',this.st).textContent=L('Уже были: ','Болғандар: ')+this.drawn.join(', ')}},70)}
+};
+
+/* ========== tabs ========== */
+const GAMES=[['duel','⚔️','Дуэль у доски','Тақтадағы жекпе-жек',Duel],['tug','🪢','Перетягивание каната','Арқан тартыс',Tug],['jeop','🏆','Своя игра','Өз ойыны',Jeop],['wheel','🎡','Колесо фортуны','Бақыт дөңгелегі',Wheel],['mem','🃏','Найди пару','Жұбын тап',Mem],['sort','🧺','Сортировка','Сұрыптау',Sort],['tf','✅','Правда или ложь','Шын ба, жалған ба',TF],['score','⏱','Пульт учителя','Мұғалім пульті',Score]];
+let curG=load('game','duel');
+function renderTabs(){$('#gtabs').innerHTML=GAMES.map(g=>`<button data-g="${g[0]}" class="${g[0]===curG?'on':''}">${g[1]} ${L(g[2],g[3])}</button>`).join('');$$('.gpanel').forEach(p=>p.classList.toggle('on',p.dataset.g===curG))}
+$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curG=b.dataset.g;save('game',curG);renderTabs()});
+
+/* ========== lang switch & init ========== */
+function initGames(){GAMES.forEach(g=>g[4].init())}
+function setLang(l){LANG=l;save('lang',l);document.documentElement.dataset.lang=l;document.documentElement.lang=l==='kz'?'kk':'ru';
+  $$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.title=L('CyberFormula · Рабочая тетрадь: сайты и игры для урока с Gemini','CyberFormula · Жұмыс дәптері: Gemini көмегімен сабаққа арналған сайттар мен ойындар');
+  renderCons();renderPrompts();renderIdeas();renderTabs();exI=0;renderExplain();renderWS();initGames()}
+$('#langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});
+initPersist();
+setLang(LANG);
+</script>
+</body>
+</html>
